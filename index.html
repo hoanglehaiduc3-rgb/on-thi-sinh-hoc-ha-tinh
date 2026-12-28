@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Cương Ôn Thi Thử THPT Môn Sinh Học Lần 1 — Hà Tĩnh</title>
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --surface: #ffffff;
+    --surface-2: #f0f5f3;
+    --border: #dce6e2;
+    --text: #182622;
+    --text-muted: #526660;
+    --primary: #0f766e;
+    --primary-light: #e6f6f4;
+    --primary-dark: #0b5a54;
+    --accent-10: #2563eb;
+    --accent-10-bg: #eff6ff;
+    --accent-11: #059669;
+    --accent-11-bg: #ecfdf5;
+    --accent-12: #7c3aed;
+    --accent-12-bg: #f5f3ff;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --kw-bg: #fef08a;
+    --kw-text: #713f12;
+    --shadow: 0 2px 10px rgba(15, 40, 35, 0.06);
+    --radius: 12px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0d1413;
+    --surface: #141f1d;
+    --surface-2: #1b2a27;
+    --border: #263a36;
+    --text: #e6f0ed;
+    --text-muted: #94aea7;
+    --primary: #2dd4bf;
+    --primary-light: #133834;
+    --primary-dark: #5eead4;
+    --accent-10: #60a5fa;
+    --accent-10-bg: #172554;
+    --accent-11: #34d399;
+    --accent-11-bg: #064e3b;
+    --accent-12: #a78bfa;
+    --accent-12-bg: #2e1065;
+    --warn: #fbbf24;
+    --warn-bg: #3b2a09;
+    --danger: #f87171;
+    --danger-bg: #3f1515;
+    --kw-bg: #4d3c09;
+    --kw-text: #fde047;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #1e3a5f 100%);
+    color: #fff;
+    padding: 26px 24px 22px;
+    position: relative;
+  }
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .hero h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    opacity: 0.92;
+    font-size: 0.92rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(4px);
+  }
+  .progress-box {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 245px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 8px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #5eead4;
+    width: 0%;
+    transition: width 0.35s ease;
+    border-radius: 99px;
+  }
+
+  /* Toolbar */
+  .toolbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .toolbar {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  [data-theme="dark"] .tab-btn.active { color: #0b1f1c; }
+
+  .tools-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.88rem;
+    width: 220px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { border-color: var(--primary); }
+  .icon-btn.active {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    max-height: calc(100vh - 86px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-group-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 8px 8px 4px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .g10 { color: var(--accent-10); }
+  .g11 { color: var(--accent-11); }
+  .g12 { color: var(--accent-12); }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    transition: background 0.15s;
+  }
+  .toc-item:hover { background: var(--surface-2); }
+  .toc-item.done { color: var(--text-muted); text-decoration: line-through; }
+  .toc-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .toc-item.done .toc-dot {
+    background: var(--accent-11);
+    border-color: var(--accent-11);
+    color: #fff;
+  }
+  .excluded-note {
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--danger-bg);
+    border: 1px dashed var(--danger);
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+  .excluded-note strong { color: var(--danger); display: block; margin-bottom: 3px; }
+
+  /* Main content */
+  .main { min-width: 0; }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .grade-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-pill {
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  [data-theme="dark"] .filter-pill.active { color: #0b1f1c; }
+
+  /* Topic Card */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 78px;
+  }
+  .topic-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-header.h10 { border-left: 5px solid var(--accent-10); background: var(--accent-10-bg); }
+  .topic-header.h11 { border-left: 5px solid var(--accent-11); background: var(--accent-11-bg); }
+  .topic-header.h12 { border-left: 5px solid var(--accent-12); background: var(--accent-12-bg); }
+
+  .topic-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .grade-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #fff;
+  }
+  .t10 { background: var(--accent-10); }
+  .t11 { background: var(--accent-11); }
+  .t12 { background: var(--accent-12); }
+  .tag-extra {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid var(--warn);
+  }
+
+  .topic-header h2 {
+    font-size: 1.08rem;
+    font-weight: 750;
+  }
+  .topic-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .check-label input { width: 15px; height: 15px; accent-color: var(--accent-11); cursor: pointer; }
+
+  .topic-body { padding: 18px 20px; }
+  .topic-card.collapsed .topic-body { display: none; }
+
+  h3 {
+    font-size: 0.98rem;
+    font-weight: 750;
+    color: var(--primary);
+    margin: 14px 0 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  h3:first-child { margin-top: 0; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; }
+  p { margin-bottom: 8px; }
+
+  /* Callouts */
+  .callout {
+    border-radius: 9px;
+    padding: 11px 14px;
+    margin: 10px 0 12px;
+    font-size: 0.91rem;
+  }
+  .callout-tip {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+  }
+  .callout-warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn);
+  }
+  .callout-exp {
+    background: var(--accent-11-bg);
+    border: 1px solid var(--accent-11);
+    border-left: 5px solid var(--accent-11);
+  }
+  .callout-title {
+    font-weight: 750;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* Formula box */
+  .formula {
+    font-family: 'Cambria Math', 'Segoe UI', serif;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 13px;
+    margin: 8px 0;
+    font-size: 0.95rem;
+    overflow-x: auto;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+
+  /* Active Recall Keywords */
+  .kw {
+    background: var(--kw-bg);
+    color: var(--kw-text);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 650;
+    transition: all 0.2s;
+  }
+  body.recall-mode .kw {
+    color: transparent;
+    background: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    border-radius: 4px;
+  }
+  body.recall-mode .kw:hover,
+  body.recall-mode .kw.revealed {
+    color: var(--kw-text);
+    background: var(--kw-bg);
+  }
+
+  /* Quiz styles */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-q { font-weight: 700; margin-bottom: 10px; }
+  .quiz-opts { display: grid; gap: 7px; }
+  .quiz-opt {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--primary); }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  [data-theme="dark"] .quiz-opt.correct { background: #14532d; color: #bbf7d0; }
+  [data-theme="dark"] .quiz-opt.wrong { background: #7f1d1d; color: #fecaca; }
+
+  .tf-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 7px;
+    background: var(--surface-2);
+  }
+  .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .tf-btn {
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tf-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tf-btn.correct { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .tf-btn.wrong { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+  .short-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .short-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    width: 150px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .check-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  [data-theme="dark"] .check-btn { color: #0b1f1c; }
+  .quiz-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    font-size: 0.88rem;
+    display: none;
+  }
+  .quiz-exp.show { display: block; }
+
+  .search-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .search-input { width: 170px; }
+  }
+
+  /* Print Styles */
+  @media print {
+    .toolbar-wrap, .sidebar, .grade-filter, .check-label, .hero .progress-box { display: none !important; }
+    body { background: #fff; color: #000; font-size: 12px; }
+    .layout { display: block; padding: 0; }
+    .hero { background: #0f766e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px; }
+    .topic-card { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; margin-bottom: 12px; }
+    .topic-card.collapsed .topic-body { display: block !important; }
+    .view-panel { display: block !important; }
+    #panel-quiz { display: none !important; }
+    body.recall-mode .kw { color: #000 !important; background: #fef08a !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>🧬 ÔN THI THỬ TỐT NGHIỆP THPT MÔN SINH HỌC — LẦN 1</h1>
+      <div style="font-size:0.93rem; opacity:0.92;">Biên soạn bám sát thông báo Nhóm cốt cán Sinh học Hà Tĩnh • Lọc từ tài liệu TS. Phan Khắc Nghệ &amp; Bổ sung chuẩn GDPT 2018</div>
+      <div class="hero-sub">
+        <span class="badge">📅 14h00, Thứ Sáu 15/01/2027</span>
+        <span class="badge">⏱️ 50 phút</span>
+        <span class="badge">📝 18 MCQ • 4 Đúng/Sai • 6 Trả lời ngắn</span>
+        <span class="badge" id="countdownBadge">⏳ Đang tính...</span>
+      </div>
+    </div>
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>Tiến độ ôn tập</span>
+        <span id="progressText">0 / 16 (0%)</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div style="font-size:0.75rem; opacity:0.85; margin-top:6px;">Tick "Đã thuộc" ở từng chuyên đề để lưu tiến độ!</div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="theory">📖 Lý thuyết (16 bài)</button>
+      <button class="tab-btn" data-tab="experiments">🧪 Thí nghiệm &amp; Thực hành</button>
+      <button class="tab-btn" data-tab="formulas">🧮 Công thức Trả lời ngắn</button>
+      <button class="tab-btn" data-tab="quiz">⚡ Tự luyện 3 dạng đề</button>
+    </div>
+    <div class="tools-right">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Tìm nhanh (VD: operon, C4, ATP...)">
+      <button class="icon-btn" id="recallBtn" title="Làm mờ từ khóa để tự nhớ lại (nhấn vào ô mờ để xem)">👁️ Ẩn từ khóa</button>
+      <button class="icon-btn" id="themeBtn" title="Chuyển chế độ Sáng / Tối">🌙 Tối</button>
+      <button class="icon-btn" onclick="window.print()" title="In hoặc lưu thành file PDF">🖨️ In / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+      <span>📌 Mục lục 16 chuyên đề</span>
+      <button onclick="resetProgress()" style="font-size:0.72rem; border:none; background:none; color:var(--text-muted); cursor:pointer; text-decoration:underline;">Reset</button>
+    </div>
+
+    <div class="sidebar-group-title g10"><span>Sinh học 10</span><span>3 bài</span></div>
+    <a class="toc-item" href="#s10-1" data-toc="s10-1"><span class="toc-dot"></span>1. Thành phần tế bào</a>
+    <a class="toc-item" href="#s10-2" data-toc="s10-2"><span class="toc-dot"></span>2. ATP và Enzyme</a>
+    <a class="toc-item" href="#s10-3" data-toc="s10-3"><span class="toc-dot"></span>3. Nguyên phân &amp; Giảm phân</a>
+
+    <div class="sidebar-group-title g11"><span>Sinh học 11</span><span>5 bài</span></div>
+    <a class="toc-item" href="#s11-1" data-toc="s11-1"><span class="toc-dot"></span>4. Nước &amp; Khoáng ở TV</a>
+    <a class="toc-item" href="#s11-2" data-toc="s11-2"><span class="toc-dot"></span>5. Quang hợp ở TV (Trọng tâm TN)</a>
+    <a class="toc-item" href="#s11-3" data-toc="s11-3"><span class="toc-dot"></span>6. TĐC &amp; CHNL ở sinh vật</a>
+    <a class="toc-item" href="#s11-4" data-toc="s11-4"><span class="toc-dot"></span>7. Tuần hoàn ở động vật</a>
+    <a class="toc-item" href="#s11-5" data-toc="s11-5"><span class="toc-dot"></span>8. Miễn dịch ở người &amp; ĐV</a>
+
+    <div class="sidebar-group-title g12"><span>Sinh học 12</span><span>8 bài</span></div>
+    <a class="toc-item" href="#s12-1" data-toc="s12-1"><span class="toc-dot"></span>9. Di truyền phân tử</a>
+    <a class="toc-item" href="#s12-2" data-toc="s12-2"><span class="toc-dot"></span>10. Công nghệ di truyền</a>
+    <a class="toc-item" href="#s12-3" data-toc="s12-3"><span class="toc-dot"></span>11. Di truyền NST &amp; ĐB NST</a>
+    <a class="toc-item" href="#s12-4" data-toc="s12-4"><span class="toc-dot"></span>12. Các quy luật di truyền</a>
+    <a class="toc-item" href="#s12-5" data-toc="s12-5"><span class="toc-dot"></span>13. Di truyền ngoài nhân</a>
+    <a class="toc-item" href="#s12-6" data-toc="s12-6"><span class="toc-dot"></span>14. Kiểu gene &amp; Môi trường</a>
+    <a class="toc-item" href="#s12-7" data-toc="s12-7"><span class="toc-dot"></span>15. Di truyền người</a>
+    <a class="toc-item" href="#s12-8" data-toc="s12-8"><span class="toc-dot"></span>16. Di truyền quần thể</a>
+
+    <div class="excluded-note">
+      <strong>🚫 Đã lọc bỏ (KHÔNG thi lần 1):</strong>
+      Vi sinh vật &amp; Virus (10); Cảm ứng, STPT, Sinh sản, Bài tiết, Cân bằng nội môi (11); Tiến hóa &amp; Sinh thái học (12).
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ==================== PANEL 1: THEORY ==================== -->
+    <section id="panel-theory" class="view-panel active">
+      <div class="grade-filter">
+        <button class="filter-pill active" data-grade="all">Tất cả (16)</button>
+        <button class="filter-pill" data-grade="10">🔵 Sinh học 10 (3)</button>
+        <button class="filter-pill" data-grade="11">🟢 Sinh học 11 (5)</button>
+        <button class="filter-pill" data-grade="12">🟣 Sinh học 12 (8)</button>
+        <button class="filter-pill" onclick="toggleAllCards(false)">📂 Mở hết</button>
+        <button class="filter-pill" onclick="toggleAllCards(true)">📁 Thu gọn</button>
+      </div>
+
+      <div id="searchEmpty" class="search-empty">Không tìm thấy chuyên đề nào khớp với từ khóa của bạn.</div>
+
+      <!-- S10-1 -->
+      <article class="topic-card" id="s10-1" data-grade="10">
+        <div class="topic-header h10" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t10">SINH 10</span>
+            <h2>1. Cấu trúc và chức năng của các thành phần tế bào</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s10-1"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Nguyên tố hóa học &amp; Nước</h3>
+          <ul>
+            <li><strong>Nguyên tố đa lượng</strong> (<span class="kw">≥ 0,01%</span> khối lượng cơ thể): C, H, O, N, P, K, Mg, Ca, S. (C, H, O, N chiếm ~96%).</li>
+            <li><strong>Nguyên tố vi lượng</strong> (<span class="kw">&lt; 0,01%</span>): Fe, Cu, Mo, Mn, Ni, Co, Zn, I... Tham gia cấu tạo enzyme, hormone, vitamin.</li>
+            <li><strong>Nước</strong>: Có tính phân cực (liên kết hydrogen) → dung môi hòa tan, môi trường phản ứng, điều hòa nhiệt độ.</li>
+          </ul>
+
+          <h3>2. Bốn loại đại phân tử hữu cơ</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Đại phân tử</th><th>Đơn phân / Cấu trúc</th><th>Phân loại &amp; Chức năng chính</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Carbohydrate</strong><br>(C, H, O; (CH<sub>2</sub>O)<sub>n</sub>)</td>
+                  <td>Đa phân (với đường đa); đơn phân là đường đơn (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)</td>
+                  <td>• <em>Đường đơn</em> (glucose, fructose, galactose): cung cấp năng lượng.<br>• <em>Đường đôi</em> (sucrose, lactose, maltose): dự trữ &amp; vận chuyển.<br>• <em>Đường đa</em>: <span class="kw">Tinh bột</span> (dự trữ TV), <span class="kw">Glycogen</span> (dự trữ ĐV/nấm), <span class="kw">Cellulose</span> (thành TB thực vật), <span class="kw">Chitin</span> (thành TB nấm, vỏ giáp xác).</td>
+                </tr>
+                <tr>
+                  <td><strong>Lipid</strong><br>(kỵ nước)</td>
+                  <td><span class="kw">KHÔNG cấu tạo theo nguyên tắc đa phân</span></td>
+                  <td>• <em>Mỡ, dầu (Triglyceride)</em>: dự trữ năng lượng lớn nhất.<br>• <em>Phospholipid</em>: cấu trúc <span class="kw">màng sinh chất</span> (đầu ưa nước, đuôi kỵ nước).<br>• <em>Cholesterol / Steroid</em>: ổn định màng TB động vật, cấu tạo hormone sinh dục.</td>
+                </tr>
+                <tr>
+                  <td><strong>Protein</strong></td>
+                  <td>Đa phân từ <span class="kw">20 loại amino acid</span> (liên kết peptide)</td>
+                  <td><strong>Đa dạng nhất</strong> (cấu trúc tối đa 4 bậc). Cấu tạo enzyme, kháng thể, hầu hết hormone, thụ thể, kênh vận chuyển... Mất cấu trúc không gian → <span class="kw">biến tính</span> (mất chức năng).</td>
+                </tr>
+                <tr>
+                  <td><strong>Nucleic acid</strong></td>
+                  <td>Đa phân từ <span class="kw">nucleotide</span></td>
+                  <td>Gồm DNA và RNA → lưu giữ, bảo quản và truyền đạt thông tin di truyền.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Nguyên tắc thứ bậc &amp; Phân loại bào quan theo số lớp màng</h3>
+          <p><strong>Nguyên tắc thứ bậc</strong>: Phân tử → Đại phân tử → Bào quan → Tế bào.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nhóm màng</th><th>Các bào quan</th><th>Chức năng cốt lõi cần nhớ</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Không có màng</strong></td>
+                  <td><span class="kw">Ribosome</span>, <span class="kw">Trung thể</span></td>
+                  <td>• <em>Ribosome</em>: Tổng hợp protein (có ở cả TB nhân sơ và nhân thực).<br>• <em>Trung thể</em>: Hình thành thoi phân bào (ở TB động vật).</td>
+                </tr>
+                <tr>
+                  <td><strong>1 lớp màng</strong></td>
+                  <td><span class="kw">LNC hạt, LNC trơn, Bộ máy Golgi, Lysosome, Peroxisome, Không bào</span></td>
+                  <td>• <em>LNC hạt</em>: Đính ribosome → tổng hợp protein tiết &amp; protein màng.<br>• <em>LNC trơn</em>: Tổng hợp lipid, chuyển hóa đường, <span class="kw">khử độc</span> (nhiều ở tế bào gan).<br>• <em>Golgi</em>: Lắp ráp, đóng gói, biến đổi &amp; phân phối sản phẩm.<br>• <em>Lysosome</em>: Tiêu hóa nội bào (TB động vật).<br>• <em>Peroxisome</em>: Phân giải H<sub>2</sub>O<sub>2</sub> độc hại, oxi hóa acid béo.<br>• <em>Không bào</em>: Dự trữ, điều hòa áp suất thẩm thấu (lớn ở TB thực vật).</td>
+                </tr>
+                <tr>
+                  <td><strong>2 lớp màng</strong></td>
+                  <td><span class="kw">Nhân tế bào, Ti thể, Lục lạp</span></td>
+                  <td>• <em>Nhân</em>: Chứa DNA/NST, điều khiển mọi hoạt động sống.<br>• <em>Ti thể</em>: Bào quan <span class="kw">hô hấp</span> (tạo ATP); có ở <strong>mọi TB nhân thực</strong>; có DNA vòng &amp; ribosome riêng.<br>• <em>Lục lạp</em>: Bào quan <span class="kw">quang hợp</span>; chỉ có ở TB quang hợp (TV, tảo); có DNA vòng &amp; ribosome riêng.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4. Màng sinh chất &amp; Vận chuyển các chất qua màng</h3>
+          <ul>
+            <li><strong>Cấu trúc khảm động</strong>: Lớp kép phospholipid + protein xuyên màng/bám màng + glycoprotein/glycolipid (dấu chuẩn nhận biết TB) + cholesterol (TB ĐV).</li>
+            <li><strong>Vận chuyển thụ động</strong>: Theo chiều gradient nồng độ (cao → thấp), <span class="kw">không tốn ATP</span> (khuếch tán đơn giản qua lớp phospholipid với chất nhỏ/tan trong lipid; khuếch tán tăng cường qua kênh protein; thẩm thấu nước qua aquaporin).</li>
+            <li><strong>Vận chuyển chủ động</strong>: Ngược chiều gradient (thấp → cao), <span class="kw">cần ATP</span> và protein mang đặc hiệu.</li>
+            <li><strong>Xuất bào / Nhập bào</strong> (thực bào, ẩm bào): Biến dạng màng sinh chất, <span class="kw">tốn ATP</span>, vận chuyển chất kích thước lớn.</li>
+          </ul>
+          <div class="callout callout-tip">
+            <span class="callout-title">💡 Mẹo tránh bẫy Đúng/Sai:</span>
+            • Môi trường <strong>ưu trương</strong> (nồng độ chất tan ngoài cao hơn trong TB) → nước đi ra → TB động vật teo lại, TB thực vật <span class="kw">co nguyên sinh</span>.<br>
+            • Môi trường <strong>nhược trương</strong> → nước đi vào → TB động vật trương lên và <strong>vỡ</strong> (hồng cầu vỡ); TB thực vật chỉ trương nước chứ <strong>không vỡ</strong> nhờ có thành cellulose!
+          </div>
+        </div>
+      </article>
+
+      <!-- S10-2 -->
+      <article class="topic-card" id="s10-2" data-grade="10">
+        <div class="topic-header h10" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t10">SINH 10</span>
+            <h2>2. ATP và Enzyme</h2>
+            <span class="tag-extra">✨ Bổ sung chuẩn GDPT 2018</span>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s10-2"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. ATP — "Đồng tiền năng lượng" của tế bào</h3>
+          <ul>
+            <li><strong>Cấu trúc phân tử ATP</strong> (Adenosine triphosphate): Gồm 3 thành phần: <span class="kw">1 bazơ nitơ Adenine + 1 đường Ribose (5C) + 3 nhóm Phosphate</span>.</li>
+            <li>Có <span class="kw">2 liên kết cao năng</span> giữa các nhóm phosphate ngoài cùng (các nhóm phosphate đều tích điện âm nên đẩy nhau → liên kết dễ đứt gãy giải phóng năng lượng).</li>
+            <li><strong>Chuyển hóa thuận nghịch</strong>: <code>ATP + H₂O ⇌ ADP + Pᵢ + Năng lượng</code>.</li>
+            <li><strong>Vai trò</strong>: Cung cấp năng lượng trực tiếp cho: (1) Tổng hợp các chất hóa học mới; (2) Vận chuyển chủ động các chất qua màng; (3) Sinh công cơ học (co cơ, di chuyển lông/roi...).</li>
+          </ul>
+
+          <h3>2. Enzyme — Chất xúc tác sinh học</h3>
+          <ul>
+            <li><strong>Bản chất</strong>: Chủ yếu là <span class="kw">protein</span> (enzyme 1 thành phần) hoặc protein kết hợp chất không phải protein gọi là <span class="kw">cofactor</span> (ion kim loại như Fe²⁺, Zn²⁺ hoặc chất hữu cơ/vitamin gọi là <em>coenzyme</em>).</li>
+            <li><strong>Cơ chế tác động</strong>: Trên enzyme có vùng cấu trúc không gian đặc biệt gọi là <span class="kw">trung tâm hoạt động</span> (TTHĐ) liên kết đặc hiệu với cơ chất (S):
+              <div class="formula">E (Enzyme) + S (Cơ chất) → ES (Phức hợp) → E + P (Sản phẩm)</div>
+              Enzyme làm <span class="kw">giảm năng lượng hoạt hóa</span> của phản ứng → tăng tốc độ phản ứng lên hàng triệu lần mà <strong>không bị tiêu hao hay biến đổi</strong> sau phản ứng.
+            </li>
+          </ul>
+
+          <h3>3. Các yếu tố ảnh hưởng đến hoạt tính enzyme (Hay ra đồ thị!)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Yếu tố</th><th>Ảnh hưởng &amp; Giải thích bản chất</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Nhiệt độ</strong></td><td>Tăng đến <strong>nhiệt độ tối ưu</strong> (ở người ~35–40°C) thì tốc độ phản ứng tăng. Vượt quá ngưỡng tối ưu → tốc độ giảm mạnh về 0 do enzyme (bản chất protein) bị <span class="kw">biến tính</span>. Nhiệt độ quá thấp chỉ làm bất hoạt tạm thời (không biến tính).</td></tr>
+                <tr><td><strong>Độ pH</strong></td><td>Mỗi enzyme có khoảng pH tối ưu riêng: <span class="kw">Pepsin</span> dạ dày (pH ≈ 2), <span class="kw">Amylase</span> nước bọt (pH ≈ 7), <span class="kw">Trypsin</span> ruột non (pH ≈ 8). pH quá axit/kiềm làm biến tính enzyme.</td></tr>
+                <tr><td><strong>Nồng độ cơ chất</strong></td><td>Khi lượng enzyme cố định: tăng nồng độ cơ chất → tốc độ tăng rồi <span class="kw">đạt cực đại và đi ngang</span> (bão hòa tất cả TTHĐ của enzyme).</td></tr>
+                <tr><td><strong>Nồng độ enzyme</strong></td><td>Khi cơ chất dư thừa: tăng nồng độ enzyme → tốc độ phản ứng tăng tỉ lệ thuận.</td></tr>
+                <tr><td><strong>Chất ức chế / Hoạt hóa</strong></td><td>• <em>Ức chế cạnh tranh</em>: Cấu trúc giống cơ chất, tranh gắn vào TTHĐ (khắc phục được bằng cách tăng nồng độ cơ chất).<br>• <em>Ức chế không cạnh tranh</em>: Gắn vào vị trí khác → biến dạng TTHĐ.<br>• <span class="kw">Ức chế ngược</span>: Sản phẩm cuối của chuỗi chuyển hóa quay lại ức chế enzyme xúc tác phản ứng đầu tiên → điều hòa chuyển hóa tế bào.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- S10-3 -->
+      <article class="topic-card" id="s10-3" data-grade="10">
+        <div class="topic-header h10" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t10">SINH 10</span>
+            <h2>3. Phân bào: Nguyên phân và Giảm phân</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s10-3"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Chu kì tế bào</h3>
+          <ul>
+            <li>Gồm <strong>Kì trung gian</strong> (<span class="kw">G1 → S → G2</span>) và <strong>Pha M</strong> (Phân bào).</li>
+            <li><strong>Pha G1</strong>: Tổng hợp chất, bào quan, tế bào lớn lên.</li>
+            <li><strong>Pha S</strong>: <span class="kw">Tái bản DNA và nhân đôi NST</span> (mỗi NST đơn → 1 NST kép gồm 2 chromatid dính ở tâm động).</li>
+            <li><strong>Pha G2</strong>: Tổng hợp protein chuẩn bị phân bào (tubulin tạo thoi).</li>
+            <li><strong>Điểm kiểm soát</strong> (G1, G2/M, M): Rà soát sai sót; nếu mất kiểm soát → tế bào phân chia vô tổ chức hình thành <span class="kw">khối u / ung thư</span>.</li>
+          </ul>
+
+          <h3>2. So sánh Nguyên phân và Giảm phân</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tiêu chí</th><th>Nguyên phân (Mitosis)</th><th>Giảm phân (Meiosis)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Loại tế bào</strong></td><td>Tế bào sinh dưỡng (xôma), tế bào sinh dục sơ khai</td><td><span class="kw">Tế bào sinh dục chín</span> (TB sinh tinh, TB sinh trứng)</td></tr>
+                <tr><td><strong>Số lần nhân đôi / phân bào</strong></td><td>1 lần nhân đôi, 1 lần phân bào</td><td>1 lần nhân đôi (pha S), <span class="kw">2 lần phân bào liên tiếp</span></td></tr>
+                <tr><td><strong>Điểm nhấn Kì đầu</strong></td><td>Không tiếp hợp, không trao đổi chéo</td><td>Kì đầu I có <span class="kw">tiếp hợp và trao đổi chéo</span> giữa 2 chromatid khác nguồn → tạo biến dị tổ hợp</td></tr>
+                <tr><td><strong>Xếp hàng ở Kì giữa</strong></td><td>NST kép xếp <span class="kw">1 hàng</span> trên mặt phẳng xích đạo</td><td>Kì giữa I: xếp <span class="kw">2 hàng</span>; Kì giữa II: xếp 1 hàng</td></tr>
+                <tr><td><strong>Phân li ở Kì sau</strong></td><td>Tách tâm động → NST đơn phân li về 2 cực</td><td>Kì sau I: cặp NST kép tương đồng phân li (<span class="kw">KHÔNG tách tâm động</span>); Kì sau II: tách tâm động</td></tr>
+                <tr><td><strong>Kết quả (từ 1 TB 2n)</strong></td><td>2 TB con giống nhau &amp; giống mẹ (<span class="kw">2n</span>)</td><td>4 TB con có bộ NST giảm một nửa (<span class="kw">n</span>).<br>• 1 TB sinh tinh → 4 tinh trùng.<br>• 1 TB sinh trứng → 1 trứng + 3 thể cực.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Bảng đếm NST, Chromatid, Tâm động (CỰC QUAN TRỌNG CHO TRẢ LỜI NGẮN)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Giai đoạn</th><th>Số NST / TB</th><th>Trạng thái NST</th><th>Số Chromatid</th><th>Số Tâm động</th></tr></thead>
+              <tbody>
+                <tr><td>G1 (trước pha S)</td><td>2n</td><td>Đơn</td><td>0</td><td>2n</td></tr>
+                <tr><td>Kì đầu / Giữa Nguyên phân &amp; Kì đầu I / Giữa I / Sau I</td><td>2n</td><td>Kép</td><td><span class="kw">4n</span></td><td>2n</td></tr>
+                <tr><td><strong>Kì sau Nguyên phân</strong></td><td><span class="kw">4n</span></td><td>Đơn</td><td>0</td><td>4n</td></tr>
+                <tr><td>Kì đầu II / Kì giữa II</td><td>n</td><td>Kép</td><td><span class="kw">2n</span></td><td>n</td></tr>
+                <tr><td><strong>Kì sau II</strong></td><td><span class="kw">2n</span></td><td>Đơn</td><td>0</td><td>2n</td></tr>
+                <tr><td>Kì cuối II (giao tử)</td><td>n</td><td>Đơn</td><td>0</td><td>n</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-warn">
+            <span class="callout-title">⚠️ Ghi nhớ từ tài liệu TS. Phan Khắc Nghệ:</span>
+            • Noãn nguyên bào bậc 1 là tế bào sinh dục cái đang ở <span class="kw">kì đầu giảm phân I</span>.<br>
+            • Noãn nguyên bào bậc 2 là tế bào đang ở <span class="kw">kì đầu giảm phân II</span>.<br>
+            • Phân chia tế bào chất: TB động vật <span class="kw">thắt màng từ ngoài vào trong</span>; TB thực vật hình thành <span class="kw">vách ngăn từ trung tâm ra ngoài</span>.
+          </div>
+        </div>
+      </article>
+
+      <!-- S11-1 -->
+      <article class="topic-card" id="s11-1" data-grade="11">
+        <div class="topic-header h11" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t11">SINH 11</span>
+            <h2>4. Trao đổi nước và khoáng ở thực vật</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s11-1"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Hấp thụ nước và ion khoáng ở rễ</h3>
+          <ul>
+            <li>Cơ quan hấp thụ: <span class="kw">Tế bào lông hút</span> ở rễ (cây thủy sinh ngâm nước hút qua toàn bộ bề mặt cơ thể).</li>
+            <li><strong>Hấp thụ nước</strong>: Chỉ theo cơ chế <span class="kw">thẩm thấu (thụ động)</span> — từ đất (thế nước cao / nồng độ chất tan thấp) vào lông hút (thế nước thấp / áp suất thẩm thấu cao).</li>
+            <li><strong>Hấp thụ ion khoáng</strong>: Theo cả 2 cơ chế — <em>thụ động</em> (khuếch tán) và <em>chủ động</em> (ngược chiều nồng độ, cần ATP).</li>
+            <li><strong>2 con đường vào mạch gỗ</strong>: Con đường <em>gian bào</em> (nhanh, không chọn lọc, đến nội bì bị <span class="kw">đai Caspary</span> chặn lại buộc đi qua tế bào nội bì để kiểm soát) &amp; Con đường <em>tế bào chất</em> (chậm, có chọn lọc).</li>
+          </ul>
+
+          <h3>2. Vận chuyển các chất trong cây &amp; Thoát hơi nước</h3>
+          <ul>
+            <li><strong>Dòng mạch gỗ (Xylem)</strong>: Vận chuyển nước + ion khoáng từ rễ → lá. Gồm 3 động lực:
+              <ol>
+                <li><span class="kw">Áp suất rễ</span> (động lực đầu dưới — biểu hiện là hiện tượng <em>rỉ nhựa</em> và <em>ứ giọt</em>).</li>
+                <li><span class="kw">Lực hút do thoát hơi nước ở lá</span> (động lực đầu trên — chủ yếu).</li>
+                <li><span class="kw">Lực liên kết</span> giữa các phân tử nước và lực bám vào thành mạch gỗ.</li>
+              </ol>
+            </li>
+            <li><strong>Dòng mạch rây (Phloem)</strong>: Vận chuyển chất hữu cơ (chủ yếu sucrose), amino acid, hormone từ lá → các cơ quan dự trữ/tiêu thụ (rễ, củ, quả, hạt).</li>
+            <li><strong>Thoát hơi nước ở lá</strong>: Chủ yếu qua <span class="kw">khí khổng</span> (có điều tiết theo độ trương nước của tế bào khí khổng) và qua lớp cutin. Vai trò: (1) Tạo động lực đầu trên kéo nước &amp; khoáng; (2) <span class="kw">Làm mát lá</span>; (3) Mở khí khổng để <span class="kw">lấy CO<sub>2</sub></span> cho quang hợp.</li>
+            <li>Cây bị héo khi lượng nước thoát ra <span class="kw">&gt;</span> lượng nước hút vào.</li>
+          </ul>
+
+          <h3>3. Trao đổi Nitrogen và Phân bón</h3>
+          <ul>
+            <li><strong>Thành phần nguyên tố cần nhớ</strong>: Diệp lục gồm <span class="kw">Mg, N, C, H, O</span>; Nucleic acid gồm <span class="kw">P, N, C, H, O</span>.</li>
+            <li>Rễ cây chỉ hấp thụ nitrogen dưới 2 dạng khoáng: <span class="kw">NH<sub>4</sub><sup>+</sup></span> và <span class="kw">NO<sub>3</sub><sup>−</sup></span>. Khi vào rễ, NO<sub>3</sub><sup>−</sup> được khử thành NH<sub>4</sub><sup>+</sup> để đồng hóa thành amino acid.</li>
+            <li><strong>Các quá trình chuyển hóa Nitrogen</strong>:
+              <ul>
+                <li>Xác SV → NH<sub>4</sub><sup>+</sup>: <span class="kw">Amôn hóa</span>.</li>
+                <li>NO<sub>3</sub><sup>−</sup> → NH<sub>4</sub><sup>+</sup>: <span class="kw">Khử nitrat</span>.</li>
+                <li>NH<sub>4</sub><sup>+</sup> → NO<sub>3</sub><sup>−</sup>: <span class="kw">Nitrat hóa</span> (vi khuẩn hiếu khí).</li>
+                <li>NO<sub>3</sub><sup>−</sup> → N<sub>2</sub>: <span class="kw">Phản nitrat hóa</span> (vi khuẩn kị khí khi đất ngập úng → gây mất đạm!).</li>
+                <li>N<sub>2</sub> → NH<sub>4</sub><sup>+</sup>: <span class="kw">Cố định đạm</span> (chỉ VK có enzyme <span class="kw">nitrogenase</span> như <em>Rhizobium</em> sống cộng sinh nốt sần cây họ Đậu).</li>
+              </ul>
+            </li>
+            <li><strong>Bón phân hợp lý</strong>: Theo đặc điểm loài cây, giai đoạn phát triển, khí hậu, đất. Bón quá mức làm áp suất thẩm thấu đất cao → rễ không hút được nước → héo/chết cây, ô nhiễm nông phẩm &amp; môi trường. <strong>Bón qua lá</strong>: <span class="kw">KHÔNG bón khi trời nắng gắt hoặc trời mưa</span>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S11-2 -->
+      <article class="topic-card" id="s11-2" data-grade="11">
+        <div class="topic-header h11" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t11">SINH 11</span>
+            <h2>5. Quang hợp ở thực vật</h2>
+            <span class="tag-extra">🔥 Trọng tâm thực hành &amp; giải thích TN</span>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s11-2"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Khái quát &amp; Hệ sắc tố quang hợp</h3>
+          <div class="formula">6CO₂ + 12H₂O ──(Ánh sáng, Diệp lục)──→ C₆H₁₂O₆ + 6O₂↑ + 6H₂O</div>
+          <ul>
+            <li><strong>Nguồn gốc O<sub>2</sub></strong>: Hoàn toàn từ quá trình <span class="kw">quang phân li nước (H<sub>2</sub>O)</span> ở pha sáng!</li>
+            <li><strong>3 vai trò</strong>: Tạo chất hữu cơ; Chuyển quang năng → hóa năng; Điều hòa không khí (giảm CO<sub>2</sub>, tăng O<sub>2</sub>).</li>
+            <li><strong>Quang phổ hấp thụ</strong>: Cây chỉ quang hợp mạnh ở tia <span class="kw">ánh sáng Đỏ và Xanh tím</span> (nên đèn nhân tạo chỉ chọn 2 màu này).</li>
+            <li><strong>Hệ sắc tố</strong>: Diệp lục (a, b) và Carotenoid (caroten, xanthophyll). Sơ đồ truyền năng lượng:
+              <div class="formula"><span class="kw">Caroten → Xanthophyll → Diệp lục b → Diệp lục a → Diệp lục a trung tâm phản ứng</span></div>
+            </li>
+          </ul>
+
+          <h3>2. Hai pha của quang hợp</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tiêu chí</th><th>Pha sáng</th><th>Pha tối (Chu trình Calvin)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Vị trí</strong></td><td><span class="kw">Màng thylakoid</span></td><td><span class="kw">Chất nền lục lạp (stroma)</span></td></tr>
+                <tr><td><strong>Nguyên liệu</strong></td><td>Ánh sáng, H<sub>2</sub>O, NADP<sup>+</sup>, ADP</td><td>CO<sub>2</sub>, ATP, NADPH (từ pha sáng)</td></tr>
+                <tr><td><strong>Sản phẩm</strong></td><td><span class="kw">O<sub>2</sub>, ATP, NADPH</span></td><td><span class="kw">Glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>), ADP, NADP<sup>+</sup></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Phân biệt 3 nhóm thực vật: C<sub>3</sub>, C<sub>4</sub>, CAM</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Đặc điểm</th><th>Thực vật C<sub>3</sub> (Lúa, khoai, đậu)</th><th>Thực vật C<sub>4</sub> (Ngô, mía, cao lương)</th><th>Thực vật CAM (Dứa, xương rồng)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Chất nhận CO<sub>2</sub> đầu tiên</strong></td><td>RuBP (5C)</td><td>PEP (3C) → sau đó RuBP</td><td>PEP (3C) → sau đó RuBP</td></tr>
+                <tr><td><strong>Sản phẩm đầu tiên</strong></td><td>3-PGA (3C)</td><td>OAA (4C)</td><td>OAA (4C)</td></tr>
+                <tr><td><strong>Phân tách cố định CO<sub>2</sub></strong></td><td>1 giai đoạn (TB mô giậu)</td><td>Tách về <span class="kw">không gian</span> (TB mô giậu &amp; TB bao bó mạch)</td><td>Tách về <span class="kw">thời gian</span> (Đêm mở khí khổng lấy CO<sub>2</sub>; Ngày đóng khí khổng chạy Calvin)</td></tr>
+                <tr><td><strong>Hô hấp sáng</strong></td><td><span class="kw">Có</span> (giảm năng suất)</td><td><span class="kw">Không có</span></td><td><span class="kw">Không có</span></td></tr>
+                <tr><td><strong>Năng suất sinh học</strong></td><td>Trung bình</td><td><span class="kw">Cao nhất</span></td><td>Thấp nhất (thích nghi khô hạn)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4. Các yếu tố ảnh hưởng &amp; Điểm đặc trưng (Đồ thị!)</h3>
+          <ul>
+            <li><strong>Điểm bù ánh sáng</strong>: Cường độ AS mà tại đó <span class="kw">Cường độ QH = Cường độ HH</span> (cây không thải/hút CO<sub>2</sub> hay O<sub>2</sub> ròng). Cây <em>ưa bóng</em> có điểm bù AS <strong>thấp hơn</strong> cây <em>ưa sáng</em>.</li>
+            <li><strong>Điểm bão hòa ánh sáng</strong>: Cường độ AS mà QH đạt cực đại (vượt quá → QH giảm). Cây C<sub>4</sub> và cây ưa sáng có điểm bão hòa AS <strong>cao hơn</strong> C<sub>3</sub> và cây ưa bóng.</li>
+            <li><strong>Điểm bù CO<sub>2</sub></strong>: Nồng độ CO<sub>2</sub> mà QH = HH. Cây <span class="kw">C<sub>4</sub> có điểm bù CO<sub>2</sub> thấp hơn C<sub>3</sub></span>.</li>
+            <li><strong>Nhiệt độ</strong>: Tăng đến điểm tối ưu rồi giảm mạnh khi quá nóng (biến tính enzyme).</li>
+          </ul>
+
+          <div class="callout callout-exp">
+            <span class="callout-title">🧪 3 Thí nghiệm Quang hợp BẮT BUỘC NẮM CHẮC (xem thêm Tab Thí nghiệm):</span>
+            1. <strong>Tách chiết sắc tố</strong>: Dùng cồn/acetone (dung môi hữu cơ) vì sắc tố <span class="kw">không tan trong nước</span>. Dịch chiết lá xanh có màu lục (nhiều diệp lục), cà rốt/lá vàng có màu vàng cam (carotenoid).<br>
+            2. <strong>Chứng minh tạo tinh bột</strong>: Che một phần lá bằng băng đen → phơi sáng → luộc nước sôi → đun cách thủy trong cồn (tẩy diệp lục) → nhỏ dung dịch Iodine: phần được chiếu sáng hóa <span class="kw">xanh tím</span> (có tinh bột), phần bị che không đổi màu.<br>
+            3. <strong>Chứng minh thải O<sub>2</sub> (rong đuôi chó)</strong>: Đếm số bọt khí O<sub>2</sub>/phút khi thay đổi khoảng cách đèn (cường độ AS) hoặc thêm NaHCO<sub>3</sub> (tăng CO<sub>2</sub>). Que đóm tàn hồng đưa vào ống nghiệm chứa khí → bùng cháy sáng!
+          </div>
+        </div>
+      </article>
+
+      <!-- S11-3 -->
+      <article class="topic-card" id="s11-3" data-grade="11">
+        <div class="topic-header h11" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t11">SINH 11</span>
+            <h2>6. Trao đổi chất và chuyển hóa năng lượng ở sinh vật</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s11-3"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Khái quát TĐC &amp; CHNL</h3>
+          <ul>
+            <li><strong>Đồng hóa</strong>: Tổng hợp chất phức tạp từ chất đơn giản, <span class="kw">tích lũy năng lượng</span> (VD: quang hợp).</li>
+            <li><strong>Dị hóa</strong>: Phân giải chất phức tạp thành chất đơn giản, <span class="kw">giải phóng năng lượng</span> (VD: hô hấp tế bào).</li>
+            <li><strong>Phương thức dinh dưỡng</strong>: <em>Sinh vật tự dưỡng</em> (thực vật, tảo, VK quang/hóa tự dưỡng — tự tổng hợp chất hữu cơ từ vô cơ, đóng vai trò sinh vật sản xuất) vs <em>Sinh vật dị dưỡng</em> (động vật, nấm — lấy chất hữu cơ có sẵn).</li>
+          </ul>
+
+          <h3>2. Hô hấp ở tế bào &amp; thực vật</h3>
+          <div class="formula">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP + Nhiệt</div>
+          <ul>
+            <li><strong>Phân giải kị khí (không có O<sub>2</sub>)</strong>: Diễn ra ở <span class="kw">tế bào chất</span> gồm Đường phân + Lên men (ethanol hoặc acid lactic) → thu chỉ <span class="kw">2 ATP</span> / 1 mol glucose.</li>
+            <li><strong>Phân giải hiếu khí (có O<sub>2</sub>)</strong>: Gồm Đường phân (tế bào chất) + Chu trình Krebs (chất nền ti thể) + Chuỗi truyền electron (màng trong ti thể) → thu tối đa <span class="kw">30–32 ATP</span> / 1 mol glucose.</li>
+            <li><strong>Hô hấp sáng</strong>: Chỉ xảy ra ở thực vật C<sub>3</sub> khi ánh sáng mạnh, nhiệt độ cao, khí khổng đóng (thiếu CO<sub>2</sub>, thừa O<sub>2</sub>) → tiêu hao sản phẩm quang hợp, <strong>không tạo ATP</strong>.</li>
+            <li><strong>Ứng dụng bảo quản nông sản</strong> (giảm hô hấp xuống mức tối thiểu):
+              <ul>
+                <li><em>Hạt (thóc, ngô, lạc, cà phê)</em>: <span class="kw">Phơi/sấy khô</span> (giảm độ ẩm).</li>
+                <li><em>Rau, quả tươi</em>: <span class="kw">Bảo quản lạnh</span> (giảm nhiệt độ, không để đóng băng phá vỡ TB) và/hoặc điều chỉnh khí quyển (tăng CO<sub>2</sub>, giảm O<sub>2</sub>).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>3. Điểm nhấn Tiêu hóa &amp; Hô hấp ở động vật (Liên kết TĐC ở ĐV)</h3>
+          <ul>
+            <li><strong>Tiêu hóa</strong>: Động vật đơn bào (tiêu hóa nội bào) → Túi tiêu hóa (ngoại bào + nội bào) → Ống tiêu hóa (tiêu hóa triệt để). Thú ăn thịt (răng nanh/xé, ruột ngắn) vs Thú ăn thực vật (răng nghiền, ruột dài, manh tràng phát triển; thú nhai lại có <span class="kw">dạ dày 4 ngăn</span>: dạ cỏ → dạ tổ ong → nhai lại → dạ lá sách → dạ múi khế, có VSV cộng sinh tiêu hóa cellulose).</li>
+            <li><strong>Hô hấp động vật</strong> (4 hình thức): Qua bề mặt cơ thể (giun đất); Hệ ống khí (côn trùng — ống khí trực tiếp đến tế bào nên <span class="kw">máu côn trùng không vận chuyển khí O<sub>2</sub></span>); Mang (cá, tôm, ốc — dòng nước và máu chảy song song ngược chiều); Phổi (lưỡng cư, bò sát, chim [ống khí + túi khí, không có phế nang], thú [phế nang]).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S11-4 -->
+      <article class="topic-card" id="s11-4" data-grade="11">
+        <div class="topic-header h11" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t11">SINH 11</span>
+            <h2>7. Tuần hoàn ở động vật</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s11-4"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Các dạng hệ tuần hoàn</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dạng hệ tuần hoàn</th><th>Đại diện</th><th>Cấu tạo tim &amp; Đặc điểm máu</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Hệ tuần hoàn hở</strong></td><td>Đa số thân mềm (ốc, trai, sò), chân khớp (tôm, cua, côn trùng)</td><td><span class="kw">Không có mao mạch</span>; máu trộn dịch mô → áp lực thấp, chảy chậm.</td></tr>
+                <tr><td><strong>Kín — Đơn</strong></td><td>Cá</td><td>Tim <span class="kw">2 ngăn</span> (1 nhĩ, 1 thất), 1 vòng tuần hoàn; máu đi nuôi cơ thể giàu O<sub>2</sub> (sau qua mang).</td></tr>
+                <tr><td><strong>Kín — Kép (máu pha)</strong></td><td>Lưỡng cư, bò sát (trừ cá sấu)</td><td>Tim <span class="kw">3 ngăn</span> (2 nhĩ, 1 thất; bò sát có vách ngăn hụt) → có sự pha trộn máu → máu đi nuôi cơ thể là <span class="kw">máu pha</span>.</td></tr>
+                <tr><td><strong>Kín — Kép (hoàn chỉnh)</strong></td><td>Chim, Thú (người)</td><td>Tim <span class="kw">4 ngăn</span> (2 nhĩ, 2 thất) → không pha trộn → máu đi nuôi cơ thể là <span class="kw">máu đỏ tươi giàu O<sub>2</sub></span>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Hoạt động của tim</h3>
+          <ul>
+            <li><strong>Hệ dẫn truyền tim</strong> (tính tự động của tim):
+              <div class="formula"><span class="kw">Nút xoang nhĩ (tự phát xung) → Nút nhĩ thất → Bó His → Mạng Purkinje</span></div>
+              <em>Lưu ý:</em> Chỉ có <strong>nút xoang nhĩ</strong> có khả năng tự phát xung nhịp bình thường!</li>
+            <li><strong>Chu kì tim</strong> (người trưởng thành ≈ <span class="kw">0,8 giây</span>, ~75 nhịp/phút): Pha co tâm nhĩ (0,1s) → Pha co tâm thất (0,3s) → Pha dãn chung (0,4s). Tim hoạt động suốt đời không mỏi vì thời gian nghỉ dài hơn thời gian co.</li>
+          </ul>
+
+          <h3>3. Hệ mạch: Huyết áp &amp; Vận tốc máu (CỰC HAY RA BIỂU ĐỒ!)</h3>
+          <ul>
+            <li><strong>Huyết áp</strong> (áp lực máu lên thành mạch): <span class="kw">Giảm dần</span> từ Động mạch (cao nhất) → Mao mạch → Tĩnh mạch (thấp nhất). Gồm huyết áp tâm thu (~110–120 mmHg) và tâm trương (~70–80 mmHg).</li>
+            <li><strong>Vận tốc máu</strong>: Tỉ lệ nghịch với <strong>tổng tiết diện mạch</strong>! Cao nhất ở động mạch chủ → <span class="kw">Thấp nhất ở mao mạch</span> (vì tổng tiết diện mao mạch lớn nhất, giúp đủ thời gian trao đổi chất với tế bào) → Tăng trở lại ở tĩnh mạch.</li>
+            <li><strong>Ứng dụng thực tế</strong>:
+              <ul>
+                <li>Vận động mạnh hoặc nín thở → nhịp tim tăng, nhịp thở tăng, huyết áp tăng, thân nhiệt tăng.</li>
+                <li>Hẹp van tim / hở van tim → nhịp tim tăng để bù trừ lượng máu; Suy tim → lực bóp yếu → <span class="kw">huyết áp giảm</span>.</li>
+                <li>Ăn quá mặn (tăng Na<sup>+</sup> giữ nước) hoặc ăn nhiều cholesterol (xơ vữa mạch) → dễ bị <span class="kw">tăng huyết áp</span>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S11-5 -->
+      <article class="topic-card" id="s11-5" data-grade="11">
+        <div class="topic-header h11" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t11">SINH 11</span>
+            <h2>8. Miễn dịch ở người và động vật</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s11-5"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Phân biệt 2 tuyến phòng thủ miễn dịch</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tiêu chí</th><th>Miễn dịch không đặc hiệu (Bẩm sinh)</th><th>Miễn dịch đặc hiệu (Thu được)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Đặc điểm</strong></td><td>Có từ khi sinh ra, đáp ứng nhanh, <strong>không phân biệt</strong> loại tác nhân gây bệnh, không tạo trí nhớ miễn dịch.</td><td>Hình thành sau khi tiếp xúc <strong>kháng nguyên</strong> cụ thể, đáp ứng đặc hiệu và <span class="kw">tạo trí nhớ miễn dịch</span>.</td></tr>
+                <tr><td><strong>Thành phần / Cơ chế</strong></td><td>• <em>Hàng rào bề mặt</em>: Da, niêm mạc, chất nhầy, acid dạ dày, enzyme lysozyme.<br>• <em>Đáp ứng bên trong</em>: Thực bào (đại thực bào, bạch cầu trung tính), tế bào NK, <span class="kw">phản ứng viêm, sốt, interferon</span>.</td><td>Do tế bào <strong>T hỗ trợ</strong> hoạt hóa 2 nhánh:<br>• <span class="kw">Miễn dịch thể dịch</span>: <strong>Lympho B</strong> → tương bào tiết <strong>kháng thể</strong> trung hòa/ngưng kết kháng nguyên + TB B nhớ.<br>• <span class="kw">Miễn dịch tế bào</span>: <strong>Lympho T độc</strong> trực tiếp tiết độc tố tiêu diệt tế bào nhiễm virus, tế bào ung thư + TB T nhớ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Cơ sở khoa học của Vaccine &amp; Đáp ứng thứ phát</h3>
+          <ul>
+            <li>Khi tiêm <strong>vaccine</strong> (chứa kháng nguyên đã bất hoạt/làm yếu hoặc mRNA mã hóa kháng nguyên) → kích thích cơ thể tạo đáp ứng miễn dịch nguyên phát và hình thành <span class="kw">tế bào nhớ (B nhớ, T nhớ)</span>.</li>
+            <li>Khi mầm bệnh thật xâm nhập lần sau → xảy ra <strong>đáp ứng miễn dịch thứ phát</strong>: diễn ra <span class="kw">nhanh hơn, lượng kháng thể cao hơn nhiều và kéo dài hơn</span> → tiêu diệt mầm bệnh trước khi phát bệnh.</li>
+          </ul>
+
+          <h3>3. Các bệnh lý hệ miễn dịch</h3>
+          <ul>
+            <li><strong>Dị ứng</strong>: Phản ứng quá mức của cơ thể với dị nguyên (phấn hoa, hải sản, lông thú...) → tế bào dưỡng bào (mast) giải phóng <span class="kw">histamine</span> gây ngứa, sưng, sốc phản vệ.</li>
+            <li><strong>Bệnh tự miễn</strong>: Hệ miễn dịch mất khả năng phân biệt kháng nguyên ngoại lai → tấn công chính tế bào cơ thể (VD: tiểu đường type 1, lupus ban đỏ, viêm khớp dạng thấp).</li>
+            <li><strong>Suy giảm miễn dịch</strong>: Virus <span class="kw">HIV</span> xâm nhập và phá hủy tế bào <span class="kw">Lympho T hỗ trợ</span> → làm tê liệt cả miễn dịch thể dịch lẫn miễn dịch tế bào → hội chứng AIDS (dễ tử vong vì bệnh cơ hội).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S12-1 -->
+      <article class="topic-card" id="s12-1" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>9. Di truyền phân tử (DNA, Tái bản, Phiên mã, Dịch mã, Operon lac, ĐB gene)</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-1"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. DNA, Gene &amp; Tái bản DNA</h3>
+          <ul>
+            <li><strong>DNA</strong>: 2 mạch polynucleotide xoắn kép, nguyên tắc đa phân và bổ sung (<span class="kw">A = T</span>: 2 LK hydro; <span class="kw">G ≡ C</span>: 3 LK hydro). Nhân thực: DNA mạch thẳng + histon → NST; Nhân sơ &amp; ti thể/lục lạp: DNA mạch vòng trần.</li>
+            <li><strong>Gene</strong>: 3 vùng từ đầu 3' → 5' mạch khuôn: Vùng điều hòa (khởi đầu phiên mã) → Vùng mã hóa → Vùng kết thúc.</li>
+            <li><strong>Tái bản DNA</strong>: Nguyên tắc bổ sung &amp; <span class="kw">bán bảo tồn</span>. Enzyme <strong>DNA polymerase</strong> chỉ kéo dài mạch mới theo chiều <span class="kw">5' → 3'</span> (gắn nu vào đầu 3').
+              <ul>
+                <li>Trên mạch khuôn 3' → 5': tổng hợp <strong>liên tục</strong>.</li>
+                <li>Trên mạch khuôn 5' → 3': tổng hợp <strong>gián đoạn</strong> thành các <span class="kw">đoạn Okazaki</span> (được nối lại bởi <em>DNA ligase</em>).</li>
+                <li>Nhân thực có <strong>nhiều</strong> điểm khởi đầu tái bản; nhân sơ/ti thể/lục lạp chỉ có <strong>1</strong> điểm. DNA ngoài nhân tái bản nhiều lần và độc lập với DNA trong nhân.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>2. Các loại RNA, Phiên mã, Mã di truyền &amp; Dịch mã</h3>
+          <ul>
+            <li><strong>RNA</strong> (1 mạch; A, U, G, C): mRNA (không có LK bổ sung, làm khuôn dịch mã); tRNA (có LK bổ sung, mang anticodon, là <span class="kw">"người phiên dịch"</span>); rRNA (có LK bổ sung, cấu tạo ribosome).</li>
+            <li><strong>Phiên mã</strong>: Chỉ dùng mạch gốc (<span class="kw">3' → 5'</span>). <strong>RNA polymerase</strong> vừa tháo xoắn DNA vừa tổng hợp mRNA chiều 5' → 3'. Nhân sơ: phiên mã &amp; dịch mã diễn ra đồng thời; Nhân thực: phiên mã trước (cắt intron, nối exon), dịch mã sau.</li>
+            <li><strong>Phiên mã ngược</strong>: Tổng hợp DNA từ khuôn RNA nhờ <em>reverse transcriptase</em> (virus HIV, viêm gan B).</li>
+            <li><strong>Mã di truyền</strong>: Mã bộ ba (triplet trên DNA, codon trên mRNA, anticodon trên tRNA). Tính <span class="kw">đặc hiệu</span> (1 bộ ba → 1 aa), tính <span class="kw">phổ biến</span> (bằng chứng nguồn gốc chung), tính <span class="kw">thoái hóa</span> (nhiều bộ ba → 1 aa).
+              <ul>
+                <li>1 mã mở đầu: <span class="kw">5'AUG3'</span> (fMet ở nhân sơ; Met ở nhân thực).</li>
+                <li>3 mã kết thúc (không mã hóa aa): <span class="kw">5'UAA3', 5'UAG3', 5'UGA3'</span>.</li>
+              </ul>
+            </li>
+            <li><strong>Dịch mã</strong>: Ribosome trượt trên mRNA theo chiều 5' → 3' từ mã mở đầu đến mã kết thúc, hình thành liên kết peptide. Nhiều ribosome cùng trượt trên 1 mRNA gọi là <span class="kw">polyribosome (polysome)</span> → tăng hiệu suất tổng hợp protein.</li>
+          </ul>
+
+          <h3>3. Điều hòa biểu hiện gene — Mô hình Operon lac ở <em>E. coli</em> (F. Jacob &amp; J. Monod)</h3>
+          <ul>
+            <li>Ở sinh vật nhân sơ, điều hòa diễn ra chủ yếu ở cấp độ <span class="kw">phiên mã</span>.</li>
+            <li><strong>Cấu trúc Operon lac</strong> (3 thành phần): Vùng khởi động (<span class="kw">P</span>: RNA pol bám) — Vùng vận hành (<span class="kw">O</span>: protein ức chế bám) — Nhóm gene cấu trúc (<span class="kw">lacZ, lacY, lacA</span>). <em>Lưu ý: Gene điều hòa <code>lacI</code> nằm NGOÀI operon, luôn tạo protein ức chế bất kể có hay không có lactose!</em></li>
+            <li><strong>Khi môi trường KHÔNG có lactose</strong>: Protein ức chế gắn vào vùng O → chặn RNA polymerase → các gene cấu trúc <strong>không phiên mã</strong>.</li>
+            <li><strong>Khi môi trường CÓ lactose</strong>: Lactose (allolactose) gắn làm biến đổi cấu hình protein ức chế → không bám được vào O → RNA polymerase tiến hành phiên mã <code>lacZ, Y, A</code> → tạo enzyme phân giải lactose.</li>
+          </ul>
+
+          <h3>4. Đột biến gene</h3>
+          <ul>
+            <li><strong>Đột biến điểm</strong> (liên quan 1 cặp nu): Mất, thêm, <span class="kw">thay thế</span> (phổ biến nhất, ít gây hại nhất).</li>
+            <li><strong>Thể đột biến</strong>: Cá thể có <strong>biểu hiện kiểu hình đột biến</strong> (nếu <code>a</code> là allele ĐB lặn thì <code>Aa</code> chưa phải thể ĐB).</li>
+            <li><strong>Hậu quả thay thế 1 cặp nu</strong>: <span class="kw">Đột biến đồng nghĩa</span> (giữ nguyên aa), <span class="kw">Đột biến nhầm nghĩa</span> (thay 1 aa mới), <span class="kw">Đột biến vô nghĩa</span> (tạo mã kết thúc sớm → chuỗi polypeptide ngắn lại). Mất/thêm 1–2 cặp nu gây <strong>dịch khung đọc</strong> từ vị trí ĐB trở về sau.</li>
+            <li><strong>Cơ chế phát sinh</strong>: Base dạng hiếm (C*-A, A*-C, G*-T, T*-G) gây bắt cặp nhầm trong tái bản (VD: G-C → A-T sau 2 lần tái bản); hóa chất 5-BU (A-T → G-C sau 3 lần tái bản); virus cài vào DNA, chất độc aflatoxin (nấm mốc) xen giữa mạch DNA.</li>
+            <li>Đột biến gene tạo <span class="kw">allele mới</span>, là nguồn nguyên liệu sơ cấp cho tiến hóa. Giá trị thích nghi phụ thuộc môi trường và tổ hợp gene.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S12-2 -->
+      <article class="topic-card" id="s12-2" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>10. Công nghệ di truyền &amp; Hệ gene</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-2"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Quy trình tạo DNA tái tổ hợp</h3>
+          <ul>
+            <li><strong>3 bước cơ bản</strong>: (1) Tách chiết DNA chứa gene cần chuyển và thể truyền → (2) Cắt cả hai bằng cùng 1 loại enzyme cắt giới hạn <span class="kw">Restrictase</span>, rồi nối bằng <span class="kw">Ligase</span> tạo DNA tái tổ hợp → (3) Chuyển DNA tái tổ hợp vào tế bào nhận (vi khuẩn) và phân lập dòng TB chứa DNA tái tổ hợp nhờ <span class="kw">gene đánh dấu</span> (VD: gene kháng kháng sinh gắn sẵn trên thể truyền).</li>
+            <li><strong>3 loại thể truyền (vector)</strong>: <span class="kw">Plasmid</span> (vi khuẩn), Virus, NST nhân tạo.</li>
+          </ul>
+          <div class="callout callout-warn">
+            <span class="callout-title">⚠️ Bẫy cực hay gặp trong đề:</span>
+            Khi đưa gene của <strong>người / sinh vật nhân thực</strong> (có đoạn intron) vào vi khuẩn (không có hệ thống cắt intron): phải thực hiện <span class="kw">phiên mã ngược từ mRNA trưởng thành</span> để tạo DNA không chứa intron (cDNA) rồi mới ghép vào thể truyền!
+          </div>
+
+          <h3>2. Thành tựu, Lợi ích, Nguy cơ &amp; Hệ gene</h3>
+          <ul>
+            <li><strong>Thành tựu tiêu biểu</strong>: Cừu sản xuất sữa chứa protein người; chuột nhắt mang gene chuột cống; cây bông Bt kháng sâu; giống lúa gạo vàng (giàu tiền vitamin A); vi khuẩn <em>E. coli</em> sản xuất insulin/hormone người; cà chua chín chậm; chữa bệnh suy giảm miễn dịch SCID (do đột biến gene mã hóa enzyme ADA).</li>
+            <li><strong>Lợi ích GMO</strong>: Tạo giống mang tính trạng quý, tăng dinh dưỡng, sản xuất dược phẩm y học, giảm thuốc trừ sâu, làm sạch môi trường.</li>
+            <li><strong>Nguy cơ GMO</strong>: Nguy cơ dị ứng/hại sức khỏe, phát tán gene ngoại lai vào tự nhiên, tăng khả năng kháng kháng sinh, giảm đa dạng sinh học.</li>
+            <li><strong>Hệ gene (Genome)</strong>: Toàn bộ lượng vật chất di truyền trong tế bào sinh vật. Ở người, hệ gene gồm toàn bộ gene trong <span class="kw">DNA nhân tế bào và DNA ti thể</span>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S12-3 -->
+      <article class="topic-card" id="s12-3" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>11. Di truyền nhiễm sắc thể &amp; Đột biến NST</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-3"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Cấu trúc siêu hiển vi &amp; Chức năng NST</h3>
+          <ul>
+            <li><strong>Cấu trúc xoắn bậc thang</strong>: DNA (2 nm) quấn quanh lõi 8 phân tử protein <span class="kw">histon</span> → <span class="kw">Nucleosome</span> → Sợi cơ bản (10 nm) → Sợi nhiễm sắc (30 nm) → Vùng xếp cuộn (300 nm) → Chromatid (700 nm) → NST kép ở kì giữa (~1400 nm).</li>
+            <li><strong>3 trình tự đặc biệt trên NST</strong>: <em>Tâm động</em> (đính thoi phân bào), <em>Đầu mút / Telomere</em> (bảo vệ NST, ngăn các NST dính vào nhau), <em>Điểm khởi đầu tái bản</em>.</li>
+            <li><strong>Chức năng</strong>: Lưu giữ, bảo quản, truyền đạt thông tin di truyền qua các thế hệ TB &amp; cơ thể; điều hòa hoạt động gene thông qua mức độ đóng/mở xoắn.</li>
+          </ul>
+
+          <h3>2. Đột biến cấu trúc NST (4 dạng)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Dạng ĐB</th><th>Cơ chế &amp; Đặc điểm</th><th>Hậu quả &amp; Ứng dụng</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Mất đoạn</strong></td><td>Đứt mất 1 đoạn NST; hoặc trao đổi chéo không cân giữa 2 chromatid tương đồng</td><td><span class="kw">Giảm số lượng gene, giảm DNA</span>. Thường gây chết/giảm sức sống (Hội chứng tiếng mèo kêu mất đoạn NST 5). <em>Ứng dụng</em>: Loại bỏ gene xấu, xác định vị trí gene.</td></tr>
+                <tr><td><strong>Lặp đoạn</strong></td><td>1 đoạn NST lặp lại 1 hoặc nhiều lần (trao đổi chéo không cân)</td><td><span class="kw">Tăng bản sao gene, tăng DNA</span>; làm <strong>2 allele cùng 1 gene nằm trên 1 NST</strong>. Tăng hoạt tính amylase ở đại mạch; tạo nguyên liệu hình thành gene mới.</td></tr>
+                <tr><td><strong>Đảo đoạn</strong></td><td>1 đoạn NST đứt, quay 180° rồi nối lại</td><td><span class="kw">KHÔNG đổi số lượng gene/hàm lượng DNA</span>, nhưng làm thay đổi mức độ hoạt động gene. Góp phần hình thành loài mới (ở muỗi).</td></tr>
+                <tr><td><strong>Chuyển đoạn</strong></td><td>Trao đổi đoạn giữa 2 NST <strong>không tương đồng</strong> (hoặc trên 1 NST)</td><td>Thay đổi nhóm gene liên kết; <strong>có thể làm tăng hoặc giảm hàm lượng DNA</strong> ở hợp tử (qua giao tử chuyển đoạn). <em>Ứng dụng</em>: Chuyển gene quý về cùng 1 NST.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3. Đột biến số lượng NST (KHÔNG làm thay đổi cấu trúc NST &amp; độ dài DNA)</h3>
+          <ul>
+            <li><strong>Đột biến lệch bội</strong>: Rối loạn phân li ở 1 hoặc vài cặp NST trong giảm phân (hoặc nguyên phân). Gồm: Thể không (<code>2n−2</code>), Thể một (<code>2n−1</code>), Thể ba (<code>2n+1</code>: Down 3 NST 21, Klinefelter XXY, Siêu nữ XXX), Thể bốn (<code>2n+2</code>).</li>
+            <li><strong>Đột biến đa bội</strong>: Rối loạn phân li của <strong>tất cả các cặp NST</strong> ở kì sau (nguyên phân hoặc giảm phân). Chủ yếu gặp ở thực vật, cơ quan sinh dưỡng to, sinh trưởng mạnh.
+              <ul>
+                <li><em>Tự đa bội</em>: Đa bội lẻ (<code>3n, 5n</code>) thường bất thụ → tạo quả không hạt (dưa hấu, nho 3n), dâu tằm tam bội nhiều lá; Đa bội chẵn (<code>4n, 6n</code>) hữu thụ. Từ hợp tử 2n gây tứ bội hóa → kiểu gene luôn có số chẵn allele (<code>AAAA, AAaa, aaaa</code>).</li>
+                <li><em>Dị đa bội</em>: <span class="kw">Lai xa kèm đa bội hóa</span> → tạo <span class="kw">thể song nhị bội</span> (<code>2n<sub>A</sub> + 2n<sub>B</sub></code>) hữu thụ, hình thành loài mới nhanh.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="callout callout-tip">
+            <span class="callout-title">⚡ Mẹo ghi nhớ nhanh thay đổi hàm lượng DNA nhân (TS. Phan Khắc Nghệ):</span>
+            • <strong>Luôn TĂNG DNA</strong>: <span class="kw">Lặp đoạn, Đa bội, Thể ba, Thể bốn</span>.<br>
+            • <strong>Luôn GIẢM DNA</strong>: <span class="kw">Mất đoạn, Thể một, Thể không</span>.<br>
+            • <strong>Có thể TĂNG hoặc GIẢM</strong>: <span class="kw">Chuyển đoạn NST</span>. • <strong>Không đổi</strong>: Đảo đoạn.
+          </div>
+        </div>
+      </article>
+
+      <!-- S12-4 -->
+      <article class="topic-card" id="s12-4" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>12. Các quy luật di truyền (Mendel, Mở rộng, Liên kết – HVG, Giới tính)</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-4"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Quy luật Mendel (Đậu Hà Lan)</h3>
+          <ul>
+            <li><strong>4 bước thí nghiệm của Mendel</strong>: (1) Tạo dòng thuần chủng → (2) Cắt bỏ nhị hoa làm mẹ (tránh tự thụ) → (3) Lai &amp; theo dõi đời con → (4) Dùng toán thống kê xử lí kết quả.</li>
+            <li><strong>Lai phân tích</strong>: Lai cá thể mang kiểu hình trội với cá thể đồng hợp lặn (<code>aa</code>) để kiểm tra kiểu gene.</li>
+            <li><strong>Quy luật phân li</strong>: 2 allele của cùng 1 gene phân li đồng đều về 2 cực tế bào (F<sub>2</sub>: 3:1 nếu trội hoàn toàn).</li>
+            <li><strong>Quy luật phân li độc lập</strong>: Các cặp gene nằm trên các cặp NST tương đồng khác nhau phân li độc lập. Với <code>n</code> cặp gene dị hợp PLĐL: tạo <span class="kw">2<sup>n</sup></span> loại giao tử; tự thụ phấn tạo <span class="kw">3<sup>n</sup></span> kiểu gene và <span class="kw">2<sup>n</sup></span> kiểu hình (trội hoàn toàn).</li>
+          </ul>
+
+          <h3>2. Mở rộng học thuyết Mendel</h3>
+          <ul>
+            <li><strong>Tương tác giữa các allele cùng 1 gene</strong>: Trội hoàn toàn (3:1), Trội không hoàn toàn (1:2:1), <span class="kw">Đồng trội</span> (nhóm máu ABO: kiểu gene <code>I<sup>A</sup>I<sup>B</sup></code> biểu hiện cả kháng nguyên A và B → nhóm máu AB).</li>
+            <li><strong>Tương tác giữa các gene không allele</strong>: Thực chất là sự tương tác giữa <span class="kw">sản phẩm của các gene</span> với nhau.
+              <ul>
+                <li><em>Tương tác bổ sung</em>: F<sub>2</sub> có tỉ lệ <span class="kw">9:7</span>, <span class="kw">9:6:1</span>, hoặc <span class="kw">9:3:3:1</span> (2 cặp gene quy định 1 tính trạng!).</li>
+                <li><em>Tương tác át chế</em>: 12:3:1, 13:3, 9:3:4.</li>
+                <li><em>Tương tác cộng gộp</em>: 15:1 hoặc biểu hiện tỉ lệ thuận theo số lượng allele trội (màu da, chiều cao, trọng lượng).</li>
+              </ul>
+            </li>
+            <li><strong>Gene đa hiệu</strong>: 1 gene chi phối sự biểu hiện của nhiều tính trạng (VD: gene hồng cầu hình liềm gây thiếu máu, tắc mạch, tổn thương tim/thận...).</li>
+          </ul>
+
+          <h3>3. Liên kết gene và Hoán vị gene (T. H. Morgan — Ruồi giấm)</h3>
+          <ul>
+            <li><strong>Liên kết gene</strong>: Các gene nằm trên cùng 1 NST tạo thành 1 nhóm gene liên kết. <span class="kw">Số nhóm gene liên kết = n</span> (bộ NST đơn bội). Ý nghĩa: Hạn chế biến dị tổ hợp, đảm bảo di truyền bền vững nhóm tính trạng tốt.</li>
+            <li><strong>Hoán vị gene (HVG)</strong>: Do tiếp hợp và trao đổi chéo giữa 2 chromatid khác nguồn trong cặp NST tương đồng ở <span class="kw">kì đầu giảm phân I</span>.
+              <ul>
+                <li>Điều kiện phát hiện HVG: Phải có ít nhất 2 cặp gene <strong>dị hợp</strong> nằm trên 1 cặp NST.</li>
+                <li>Tần số HVG: <span class="kw">f ≤ 50%</span>; <span class="kw">1% HVG = 1 cM</span> (dùng lập bản đồ di truyền).</li>
+                <li><em>Lưu ý cực hay thi</em>: Ở <strong>ruồi giấm đực</strong> (và tằm cái) <span class="kw">KHÔNG xảy ra hoán vị gene</span>!</li>
+                <li>Tỉ lệ giao tử: Giao tử liên kết = <code>(1 − f)/2</code>; Giao tử hoán vị = <code>f/2</code>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>4. Di truyền liên kết giới tính</h3>
+          <ul>
+            <li><strong>Hệ NST giới tính</strong>: Người, thú, ruồi giấm: Đực <code>XY</code>, Cái <code>XX</code>. Chim, bò sát, bướm, ếch nhái: Đực <code>ZZ (WW)</code>, Cái <code>ZW (WZ)</code>.</li>
+            <li><strong>Gene trên vùng không tương đồng của X</strong> (không có allele trên Y): Lai thuận ≠ lai nghịch; <span class="kw">di truyền chéo</span> (mẹ truyền cho con trai, bố truyền cho con gái). VD: Mù màu, máu khó đông ở người; mắt trắng ở ruồi giấm.</li>
+            <li><strong>Gene trên vùng không tương đồng của Y</strong>: <span class="kw">Di truyền thẳng</span> (100% bố truyền cho con trai; VD: tật dính ngón tay 2-3, túm lông vành tai).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S12-5 -->
+      <article class="topic-card" id="s12-5" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>13. Di truyền gene ngoài nhân</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-5"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Nhà khoa học phát hiện</strong>: <span class="kw">C. Correns</span> (1909), bằng phép lai thuận nghịch trên <span class="kw">cây hoa phấn</span> (<em>Mirabilis jalapa</em>) — màu sắc lá (xanh, trắng, đốm).</li>
+            <li><strong>Vị trí gene</strong>: Trên DNA mạch vòng trong bào quan <span class="kw">ti thể và lục lạp</span>.</li>
+            <li><strong>Đặc điểm di truyền</strong>:
+              <ol>
+                <li>Kết quả <span class="kw">lai thuận ≠ lai nghịch</span>.</li>
+                <li><span class="kw">Di truyền theo dòng mẹ</span>: Đời con luôn có kiểu hình giống cơ thể mẹ (vì hợp tử nhận gần như toàn bộ tế bào chất từ tế bào trứng, tinh trùng hầu như chỉ góp nhân).</li>
+                <li>Ti thể, lục lạp phân chia <strong>không đều</strong> trong phân bào → khi gene ngoài nhân bị đột biến thường tạo <span class="kw">thể khảm</span> (VD: cây có cành lá xanh, cành lá trắng, cành lá đốm) và gene lặn có thể biểu hiện ở một vùng cơ thể.</li>
+                <li>Không tuân theo các tỉ lệ phân li nghiệm đúng của Mendel.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S12-6 -->
+      <article class="topic-card" id="s12-6" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>14. Tương tác giữa kiểu gene và môi trường</h2>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-6"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Mối quan hệ</strong>: Kiểu hình là kết quả tương tác giữa kiểu gene và môi trường. Bố mẹ truyền cho con <strong>kiểu gene</strong>, không truyền kiểu hình có sẵn.</li>
+            <li><strong>Sự mềm dẻo kiểu hình (Thường biến)</strong>: Hiện tượng 1 kiểu gene có thể thay đổi kiểu hình trước các điều kiện môi trường khác nhau.
+              <ul>
+                <li><em>Đặc điểm</em>: Đồng loạt theo hướng xác định, <span class="kw">không thay đổi kiểu gene → không di truyền</span>, giúp sinh vật thích nghi thụ động với môi trường.</li>
+                <li><em>Ví dụ</em>: Hoa cẩm tú cầu đổi màu theo độ pH đất (acid → xanh, kiềm → hồng); cáo Bắc Cực lông trắng mùa đông / nâu mùa hè; cây rau mác lá hình dải (dưới nước) / hình mũi mác (trên cạn).</li>
+              </ul>
+            </li>
+            <li><strong>Mức phản ứng của kiểu gene</strong>: Tập hợp toàn bộ các kiểu hình của cùng 1 kiểu gene tương ứng với các môi trường khác nhau.
+              <ul>
+                <li>Mức phản ứng <span class="kw">do kiểu gene quy định</span> (di truyền được). Các kiểu gene khác nhau / các gene khác nhau có mức phản ứng khác nhau.</li>
+                <li><strong>Cách xác định mức phản ứng</strong>: Nuôi trồng các cá thể có <span class="kw">cùng kiểu gene</span> (dòng thuần, nhân bản vô tính, nuôi cấy mô) ở các môi trường khác nhau.</li>
+                <li>Tính trạng <em>số lượng</em> (năng suất, sản lượng sữa) có mức phản ứng <strong>rộng</strong>; tính trạng <em>chất lượng</em> (tỉ lệ bơ trong sữa, nhóm máu) có mức phản ứng <strong>hẹp</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="callout callout-tip">
+            <span class="callout-title">🌾 Ứng dụng sản xuất nông nghiệp:</span>
+            Muốn năng suất cực đại cần kết hợp cả 2: <strong>Giống tốt</strong> (quy định giới hạn năng suất — mức phản ứng cao) + <strong>Kĩ thuật chăm sóc tốt</strong> (môi trường tối ưu để đạt giới hạn trên của mức phản ứng).
+          </div>
+        </div>
+      </article>
+
+      <!-- S12-7 -->
+      <article class="topic-card" id="s12-7" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>15. Di truyền người (Y học, Phả hệ &amp; Liệu pháp gene)</h2>
+            <span class="tag-extra">✨ Bổ sung Phả hệ &amp; Bệnh học</span>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-7"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Các bệnh, tật di truyền phổ biến ở người</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nhóm bệnh</th><th>Ví dụ &amp; Cơ chế di truyền</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Đột biến gene trên NST thường</strong></td><td>• <span class="kw">Bạch tạng</span> (lặn)<br>• <span class="kw">Phenylketonuria (PKU)</span> (lặn — thiếu enzyme chuyển hóa phenylalanine → tổn thương não; <em>phòng tránh bằng chế độ ăn ít phenylalanine từ sớm!</em>)<br>• <span class="kw">Hồng cầu hình liềm</span> (thay 1 cặp A-T → T-A ở gene β-globin)<br>• Bệnh Huntington (trội)</td></tr>
+                <tr><td><strong>Đột biến gene trên NST X</strong></td><td>• <span class="kw">Mù màu đỏ–lục</span> (lặn trên X)<br>• <span class="kw">Máu khó đông / Hemophilia</span> (lặn trên X)</td></tr>
+                <tr><td><strong>Đột biến NST</strong></td><td>• <span class="kw">Hội chứng Down</span> (3 NST số 21 — tăng tỉ lệ theo tuổi mẹ)<br>• <span class="kw">Turner</span> (XO — nữ) • <span class="kw">Klinefelter</span> (XXY — nam)<br>• Tiếng mèo kêu (mất đoạn cánh ngắn NST 5); Ung thư máu (mất đoạn NST 21/22)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Mẹo đọc nhanh Phả hệ (Cho câu Đúng/Sai &amp; Trả lời ngắn)</h3>
+          <ul>
+            <li>Bố mẹ <strong>bình thường</strong> sinh con <strong>bị bệnh</strong> → chắc chắn do <span class="kw">allele lặn</span>. Nếu có <strong>con gái bị bệnh</strong> → chắc chắn nằm trên <span class="kw">NST thường</span> (vì nếu trên X thì bố phải bị bệnh!).</li>
+            <li>Bố mẹ <strong>bị bệnh</strong> sinh con <strong>bình thường</strong> → chắc chắn do <span class="kw">allele trội</span>. Nếu có <strong>con gái bình thường</strong> → chắc chắn nằm trên <span class="kw">NST thường</span>.</li>
+            <li>Mẹ bệnh → 100% con bệnh; bố bệnh → con bình thường → <span class="kw">gene ngoài nhân (ti thể)</span>.</li>
+            <li>Bệnh chỉ xuất hiện ở nam, bố bệnh → 100% con trai bệnh → <span class="kw">gene trên NST Y</span>.</li>
+            <li><strong>Chẩn đoán trước sinh</strong>: Chọc dò dịch ối, sinh thiết tua nhau thai (phân tích NST, DNA).</li>
+          </ul>
+
+          <h3>3. Liệu pháp gene &amp; Điều trị rối loạn thần kinh (Trọng tâm tài liệu TS. Phan Khắc Nghệ!)</h3>
+          <ul>
+            <li><strong>Khái niệm</strong>: Sử dụng gene để điều trị hoặc ngăn ngừa bệnh, tật di truyền (thay thế gene hỏng bằng gene lành, ức chế gene gây bệnh, chỉnh sửa gene, tiêu diệt tế bào bệnh).</li>
+            <li><strong>2 con đường đưa vector mang gene trị liệu</strong>:
+              <ul>
+                <li><span class="kw">In vivo</span>: Đưa trực tiếp vào cơ thể người bệnh.</li>
+                <li><span class="kw">Ex vivo</span>: Đưa vào tế bào gốc nuôi cấy bên ngoài cơ thể, rồi truyền tế bào đã chỉnh sửa trở lại cơ thể bệnh nhân.</li>
+              </ul>
+            </li>
+            <li><strong>Điều trị rối loạn thần kinh</strong> (Parkinson, Alzheimer, Huntington, xơ cứng teo cơ ALS): Do <span class="kw">protein Tau</span> tích tụ bất thường ở dạng không hòa tan, gấp cuộn sai làm thoái hóa tế bào thần kinh. Thử nghiệm lâm sàng (tại Anh) dùng liệu pháp gene <span class="kw">bất hoạt gene mã hóa protein Tau</span> giúp bảo vệ tế bào thần kinh.</li>
+            <li><strong>Đạo đức sinh học</strong>: Mọi kĩ thuật tác động lên hệ gene người phải cực kì thận trọng (nguy cơ tác dụng phụ lâu dài) và tuân thủ đạo đức nghiên cứu, pháp luật.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S12-8 -->
+      <article class="topic-card" id="s12-8" data-grade="12">
+        <div class="topic-header h12" onclick="toggleCard(this, event)">
+          <div class="topic-title-wrap">
+            <span class="grade-tag t12">SINH 12</span>
+            <h2>16. Di truyền quần thể</h2>
+            <span class="tag-extra">✨ Bổ sung đầy đủ GDPT 2018</span>
+          </div>
+          <div class="topic-actions">
+            <label class="check-label" onclick="event.stopPropagation()">
+              <input type="checkbox" data-topic="s12-8"> Đã thuộc
+            </label>
+          </div>
+        </div>
+        <div class="topic-body">
+          <h3>1. Cấu trúc di truyền của quần thể</h3>
+          <ul>
+            <li><strong>Vốn gene</strong>: Toàn bộ các allele của tất cả các gene trong quần thể ở một thời điểm xác định.</li>
+            <li>Xét quần thể có cấu trúc: <code>d AA + h Aa + r aa = 1</code> (với <code>d + h + r = 1</code>).</li>
+            <li><strong>Tần số allele</strong>:
+              <div class="formula"><span class="kw">p(A) = d + h/2</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="kw">q(a) = r + h/2</span> &nbsp;&nbsp;|&nbsp;&nbsp; p + q = 1</div>
+            </li>
+          </ul>
+
+          <h3>2. Quần thể tự thụ phấn &amp; Giao phối gần</h3>
+          <ul>
+            <li><strong>Đặc điểm</strong>: <span class="kw">KHÔNG làm thay đổi tần số allele</span>, nhưng làm <strong>thay đổi thành phần kiểu gene</strong> theo hướng: <span class="kw">giảm dần tỉ lệ dị hợp (Aa), tăng dần tỉ lệ đồng hợp (AA, aa)</span>.</li>
+            <li><strong>Công thức sau n thế hệ tự thụ phấn</strong> từ <code>P: x AA + y Aa + z aa = 1</code>:
+              <div class="formula">
+                Aa<sub>n</sub> = y / 2<sup>n</sup> &nbsp;&nbsp;|&nbsp;&nbsp;
+                AA<sub>n</sub> = x + y(1 − 1/2<sup>n</sup>)/2 &nbsp;&nbsp;|&nbsp;&nbsp;
+                aa<sub>n</sub> = z + y(1 − 1/2<sup>n</sup>)/2
+              </div>
+            </li>
+            <li><strong>Hậu quả</strong>: Gây <span class="kw">thoái hóa giống</span> (allele lặn có hại chuyển về trạng thái đồng hợp <code>aa</code> biểu hiện ra kiểu hình). Luật Hôn nhân &amp; Gia đình cấm kết hôn cận huyết trong phạm vi 3 đời!</li>
+          </ul>
+
+          <h3>3. Quần thể ngẫu phối &amp; Định luật Hardy – Weinberg</h3>
+          <ul>
+            <li><strong>5 điều kiện nghiệm đúng</strong>: (1) Kích thước quần thể lớn; (2) Giao phối ngẫu nhiên; (3) Không có đột biến; (4) Không có chọn lọc tự nhiên (các KG có sức sống &amp; sinh sản như nhau); (5) Không có di–nhập gene.</li>
+            <li><strong>Phương trình cân bằng di truyền</strong>:
+              <div class="formula"><span class="kw">p² AA + 2pq Aa + q² aa = 1</span> &nbsp;&nbsp;(Điều kiện kiểm tra nhanh: <span class="kw">√d + √r = 1</span> hoặc d × r = (h/2)²)</div>
+            </li>
+            <li><strong>Lưu ý cực quan trọng</strong>:
+              <ul>
+                <li>Với gene trên NST thường: 1 quần thể bất kỳ chưa cân bằng chỉ cần <span class="kw">1 thế hệ ngẫu phối</span> là đạt trạng thái cân bằng! (Nếu tần số allele ở 2 giới khác nhau thì cần <strong>2 thế hệ</strong>: F<sub>1</sub> đồng nhất tần số allele 2 giới, F<sub>2</sub> cân bằng).</li>
+                <li>Với gene có 3 allele (nhóm máu <code>I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup></code> tần số <code>p, q, r</code>): <code>(p + q + r)² = 1</code> → Tỉ lệ nhóm máu O = <code>r²</code>; nhóm máu A = <code>p² + 2pr</code>; nhóm máu B = <code>q² + 2qr</code>; nhóm máu AB = <code>2pq</code>.</li>
+                <li>Với gene trên NST X (không trên Y): Khi cân bằng, giới cái (XX) có <code>p² X<sup>A</sup>X<sup>A</sup> + 2pq X<sup>A</sup>X<sup>a</sup> + q² X<sup>a</sup>X<sup>a</sup> = 1</code>; giới đực (XY) có <code>p X<sup>A</sup>Y + q X<sup>a</sup>Y = 1</code>. (Nếu ban đầu p<sub>cái</sub> ≠ p<sub>đực</sub> thì tần số cân bằng là <span class="kw">p<sub>CB</sub> = (2p<sub>cái</sub> + p<sub>đực</sub>)/3</span>).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PANEL 2: EXPERIMENTS ==================== -->
+    <section id="panel-experiments" class="view-panel">
+      <div class="callout callout-exp" style="margin-top:0;">
+        <span class="callout-title">🎯 Vì sao phần này quyết định điểm 8–10?</span>
+        Thông báo Hà Tĩnh nhấn mạnh: <em>"chú trọng khả năng đọc hiểu thông tin, phân tích dữ liệu, giải thích kết quả thí nghiệm — đặc biệt Quang hợp ở thực vật"</em>. Dưới đây là <strong>7 thí nghiệm cốt lõi</strong> hay xuất hiện nhất trong 4 câu Đúng/Sai!
+      </div>
+
+      <article class="topic-card">
+        <div class="topic-header h11"><h2>🧪 TN1: Tách chiết sắc tố quang hợp (Diệp lục &amp; Carotenoid)</h2></div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Mẫu vật</strong>: Lá xanh tươi (giàu diệp lục) + Củ cà rốt hoặc lá vàng (giàu carotenoid).</li>
+            <li><strong>Thao tác</strong>: Cắt nhỏ, nghiền nhuyễn, ngâm vào 2 ống đối chứng: 1 ống chứa <strong>nước cất</strong>, 1 ống chứa <strong>cồn 90° / acetone</strong> → lọc lấy dịch chiết.</li>
+            <li><strong>Kết quả &amp; Giải thích</strong>:
+              <ul>
+                <li>Ống nước cất: Dịch gần như <strong>không màu / rất nhạt</strong> vì sắc tố quang hợp <span class="kw">không tan trong nước</span>.</li>
+                <li>Ống cồn/acetone: Lá xanh cho dịch <span class="kw">màu xanh lục</span> (diệp lục tan trong dung môi hữu cơ); cà rốt cho dịch <span class="kw">màu vàng cam</span> (carotenoid).</li>
+                <li><em>Bẫy Đúng/Sai</em>: Không dùng lá già héo hoặc đun cồn trực tiếp trên ngọn lửa trần (dễ cháy!). Nếu chạy sắc kí giấy, các sắc tố tách thành vạch riêng do độ tan và khối lượng phân tử khác nhau.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h11"><h2>🧪 TN2: Chứng minh sự tạo thành tinh bột trong quang hợp</h2></div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Thao tác</strong>: Đặt chậu cây trong tối 2 ngày (để <span class="kw">tiêu thụ hết tinh bột cũ</span> trong lá) → Bịt kín một phần lá bằng băng giấy đen → Để ngoài nắng 4–6 giờ → Hái lá, tháo băng đen → Đun sôi trong nước (giết chết TB, phá màng) → <span class="kw">Đun cách thủy trong cồn 90°</span> (tẩy sạch diệp lục làm lá mất màu xanh để dễ quan sát phản ứng màu) → Rửa sạch, nhỏ thuốc thử <strong>Iodine (Lugol)</strong>.</li>
+            <li><strong>Kết quả</strong>: Phần được chiếu sáng hóa <span class="kw">xanh tím</span> (có tinh bột); phần bị băng đen che <span class="kw">không hóa xanh tím</span> (vàng nâu của iodine) → Quang hợp cần ánh sáng để tạo tinh bột.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h11"><h2>🧪 TN3: Chứng minh quang hợp thải khí O<sub>2</sub> &amp; Ảnh hưởng các yếu tố (Rong đuôi chó)</h2></div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Thao tác</strong>: Cho cành rong đuôi chó vào phễu thủy tinh úp ngược trong cốc nước, úp ống nghiệm đầy nước lên cuống phễu. Cốc A đặt ngoài sáng, Cốc B đặt trong tối.</li>
+            <li><strong>Kết quả</strong>: Cốc A xuất hiện bọt khí đẩy nước xuống; đưa que đóm còn tàn đỏ vào miệng ống nghiệm → <span class="kw">bùng cháy sáng</span> (chứng tỏ khí <span class="kw">O<sub>2</sub></span>). Cốc B không có bọt khí.</li>
+            <li><strong>Mở rộng phân tích số liệu</strong>:
+              <ul>
+                <li>Đưa đèn lại gần hơn (tăng cường độ AS) → số bọt khí/phút <strong>tăng</strong>, đến điểm bão hòa AS thì <strong>không tăng nữa</strong> (hoặc giảm nếu đèn tỏa nhiệt quá nóng).</li>
+                <li>Thêm <strong>NaHCO<sub>3</sub></strong> vào nước → cung cấp thêm <span class="kw">CO<sub>2</sub></span> → số bọt khí/phút tăng lên.</li>
+                <li>Chiếu ánh sáng đơn sắc: Ánh sáng <span class="kw">đỏ và xanh tím</span> tạo nhiều bọt khí nhất; ánh sáng <span class="kw">xanh lục</span> tạo ít bọt khí nhất.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h11"><h2>🧪 TN4: Hô hấp ở hạt nảy mầm (Thải CO<sub>2</sub>, Hút O<sub>2</sub>, Tỏa nhiệt)</h2></div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>So sánh 2 bình</strong>: Bình 1 chứa hạt đang nảy mầm (sống); Bình 2 chứa hạt đã luộc chín (đối chứng, đã chết).</li>
+            <li><strong>Kết quả ở Bình 1</strong>: (1) Dẫn khí qua nước vôi trong <code>Ca(OH)₂</code> → <span class="kw">vẩn đục</span> (thải CO<sub>2</sub>); (2) Đưa que đóm đang cháy vào miệng bình → <span class="kw">tắt ngay</span> (đã tiêu thụ hết O<sub>2</sub>); (3) Cắm nhiệt kế → <span class="kw">nhiệt độ tăng</span> (tỏa nhiệt). Bình 2 không thay đổi.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h11"><h2>🧪 TN5: Thoát hơi nước qua 2 mặt lá &amp; Hấp thụ nước</h2></div>
+        <div class="topic-body">
+          <ul>
+            <li><strong>Giấy tẩm CoCl<sub>2</sub></strong> (khô: <span class="kw">xanh da trời</span> → gặp nước: <span class="kw">hồng</span>): Kẹp vào mặt trên và mặt dưới lá. Ở đa số cây 2 lá mầm, giấy ở <span class="kw">mặt dưới chuyển hồng nhanh hơn</span> vì mặt dưới có nhiều khí khổng hơn.</li>
+            <li><strong>Cắm cành hoa trắng vào nước pha mực màu</strong>: Cánh hoa đổi màu theo màu mực; cắt ngang thân thấy màu mực nằm ở <span class="kw">bó mạch gỗ</span> → chứng minh mạch gỗ vận chuyển nước từ dưới lên.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h10"><h2>🧪 TN6: Hoạt tính Enzyme (Catalase trong khoai tây / gan sống)</h2></div>
+        <div class="topic-body">
+          <ul>
+            <li>Nhỏ nước oxy già (<code>H₂O₂</code>) lên 3 lát khoai tây: (1) Sống ở nhiệt độ phòng; (2) Để tủ lạnh; (3) Đã luộc chín.</li>
+            <li><strong>Kết quả</strong>: Lát sống sủi bọt khí O<sub>2</sub> <strong>mạnh nhất</strong> (enzyme catalase phân giải <code>2H₂O₂ → 2H₂O + O₂↑</code>); lát lạnh sủi bọt yếu (enzyme giảm hoạt tính); lát luộc chín <span class="kw">không sủi bọt</span> vì nhiệt độ cao làm <span class="kw">biến tính enzyme</span>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h12"><h2>🧪 TN7: Tách chiết DNA từ tế bào thực vật (Tài liệu TS. Phan Khắc Nghệ!)</h2></div>
+        <div class="topic-body">
+          <ol>
+            <li><strong>Nghiền nát 50g mẫu thực vật</strong>: Phá vỡ <span class="kw">thành tế bào cellulose</span>.</li>
+            <li><strong>Thêm 50 ml nước + 5g muối ăn (NaCl) + 1–2 ml nước rửa bát</strong>:
+              <ul>
+                <li><em>Nước rửa bát (chất tẩy rửa)</em>: Hòa tan lớp kép phospholipid → <span class="kw">phá vỡ màng sinh chất và màng nhân</span> giải phóng DNA.</li>
+                <li><em>Muối ăn NaCl</em>: Giúp tách protein (histon) khỏi DNA và trung hòa điện tích âm của DNA để DNA dễ kết tụ.</li>
+              </ul>
+            </li>
+            <li><strong>Lọc qua giấy lọc</strong>: Loại bỏ bã tế bào, thu dịch lọc chứa DNA.</li>
+            <li><strong>Rót từ từ thể tích tương đương <span class="kw">Ethanol lạnh (0–4°C)</span> dọc thành cốc</strong>: Tạo lớp cồn nổi phía trên; DNA <span class="kw">không tan trong ethanol lạnh</span> nên <span class="kw">kết tủa thành các sợi màu trắng</span> ở lớp cồn phía trên!</li>
+          </ol>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PANEL 3: FORMULAS ==================== -->
+    <section id="panel-formulas" class="view-panel">
+      <div class="callout callout-tip" style="margin-top:0;">
+        <span class="callout-title">🧮 Bí kíp ăn trọn 6 câu Trả lời ngắn (1,5 điểm)</span>
+        Đề thi mới chấm đáp án số (tối đa 4 kí tự gồm cả dấu phẩy/chấm thập phân). Luôn kiểm tra yêu cầu <strong>làm tròn bao nhiêu chữ số thập phân</strong> và <strong>đơn vị (%) hay số thập phân</strong>!
+      </div>
+
+      <article class="topic-card">
+        <div class="topic-header h10"><h2>1. Công thức Phân bào (Nguyên phân &amp; Giảm phân)</h2></div>
+        <div class="topic-body">
+          <div class="formula">
+            • <code>a</code> tế bào (<code>2n</code>) nguyên phân <code>k</code> lần liên tiếp:<br>
+            &nbsp;&nbsp;– Tổng số tế bào con tạo thành: <strong>a × 2<sup>k</sup></strong><br>
+            &nbsp;&nbsp;– Tổng số NST đơn môi trường cung cấp: <strong>a × 2n × (2<sup>k</sup> − 1)</strong><br>
+            &nbsp;&nbsp;– Số NST đơn hoàn toàn mới từ môi trường: <strong>a × 2n × (2<sup>k</sup> − 2)</strong><br>
+            &nbsp;&nbsp;– Tổng số thoi phân bào hình thành: <strong>a × (2<sup>k</sup> − 1)</strong>
+          </div>
+          <div class="formula">
+            • Giảm phân (không có trao đổi chéo):<br>
+            &nbsp;&nbsp;– Số loại giao tử tối đa của cơ thể có <code>n</code> cặp NST tương đồng khác nhau: <strong>2<sup>n</sup></strong><br>
+            &nbsp;&nbsp;– 1 TB sinh tinh (2n) giảm phân (không TĐC) chỉ tạo <strong>2 loại tinh trùng</strong> (tỉ lệ 2:2); nếu có TĐC tại 1 điểm ở 1 cặp NST → tạo <strong>4 loại tinh trùng</strong> (1:1:1:1).<br>
+            &nbsp;&nbsp;– 1 TB sinh trứng (2n) giảm phân luôn chỉ tạo <strong>1 loại trứng</strong> (và 3 thể cực).
+          </div>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h12"><h2>2. Công thức Cơ chế Di truyền Phân tử (DNA, Phiên mã, Dịch mã)</h2></div>
+        <div class="topic-body">
+          <div class="formula">
+            • <strong>Cấu trúc DNA</strong> (N tổng số nu; L chiều dài Å; C chu kì xoắn; H liên kết hydro):<br>
+            &nbsp;&nbsp;– <strong>N = 2A + 2G = 20 × C</strong> &nbsp;|&nbsp; <strong>%A + %G = 50%</strong><br>
+            &nbsp;&nbsp;– <strong>L = (N/2) × 3,4 Å</strong> &nbsp;(1 μm = 10<sup>4</sup> Å; 1 nm = 10 Å)<br>
+            &nbsp;&nbsp;– <strong>H = 2A + 3G = N + G</strong><br>
+            &nbsp;&nbsp;– Liên kết hóa trị (phosphodiester) giữa các nu trên 2 mạch: <strong>N − 2</strong>
+          </div>
+          <div class="formula">
+            • <strong>Tái bản DNA</strong> (1 DNA tái bản <code>k</code> lần):<br>
+            &nbsp;&nbsp;– Số phân tử DNA con: <strong>2<sup>k</sup></strong> (trong đó luôn có <strong>2</strong> DNA chứa 1 mạch cũ; <strong>2<sup>k</sup> − 2</strong> DNA hoàn toàn mới)<br>
+            &nbsp;&nbsp;– Số nu môi trường cung cấp: <strong>N<sub>mt</sub> = N × (2<sup>k</sup> − 1)</strong>; <strong>A<sub>mt</sub> = A × (2<sup>k</sup> − 1)</strong>
+          </div>
+          <div class="formula">
+            • <strong>Phiên mã &amp; Dịch mã</strong>:<br>
+            &nbsp;&nbsp;– Số ribonucleotide trên mRNA: <strong>rN = N/2</strong> &nbsp;|&nbsp; Số bộ ba (codon): <strong>N/6 = rN/3</strong><br>
+            &nbsp;&nbsp;– Số amino acid môi trường cung cấp cho 1 chuỗi polypeptide: <strong>(rN/3) − 1</strong> (trừ 1 mã kết thúc)<br>
+            &nbsp;&nbsp;– Số amino acid trong chuỗi polypeptide <strong>hoàn chỉnh</strong> (đã cắt aa mở đầu): <strong>(rN/3) − 2</strong><br>
+            &nbsp;&nbsp;– <em>Đột biến điểm thay 1 cặp nu</em>: Thay A-T ↔ G-C thì ΔH = ±1; thay A-T ↔ T-A hoặc G-C ↔ C-G thì ΔH = 0, L không đổi.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h12"><h2>3. Công thức Quy luật Di truyền &amp; Hoán vị gene</h2></div>
+        <div class="topic-body">
+          <div class="formula">
+            • <strong>Phép lai 2 cặp gene nằm trên cùng 1 NST có HVG ở cả 2 giới (P dị hợp 2 cặp):</strong><br>
+            &nbsp;&nbsp;Gọi tỉ lệ kiểu hình đồng hợp lặn <code>(ab/ab) = x</code>, ta LUÔN có:<br>
+            &nbsp;&nbsp;– <strong>A-B- = 0,5 + x</strong><br>
+            &nbsp;&nbsp;– <strong>A-bb = aaB- = 0,25 − x</strong><br>
+            &nbsp;&nbsp;– Nếu <code>ab/ab = x</code> và tần số HVG như nhau ở 2 giới: tỉ lệ giao tử <code>ab = √x</code>.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;+ Nếu <code>√x &gt; 0,25</code> → <code>ab</code> là giao tử liên kết (kiểu gene <code>AB/ab</code>) ⇒ <strong>f = 1 − 2√x</strong><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;+ Nếu <code>√x &lt; 0,25</code> → <code>ab</code> là giao tử hoán vị (kiểu gene <code>Ab/aB</code>) ⇒ <strong>f = 2√x</strong>
+          </div>
+          <div class="formula">
+            • <strong>Đếm số kiểu gene tối đa trong quần thể</strong> (1 gene có <code>r</code> allele):<br>
+            &nbsp;&nbsp;– Trên NST thường: <strong>r(r + 1) / 2</strong><br>
+            &nbsp;&nbsp;– Trên vùng không tương đồng của X: Giới XX có <strong>r(r+1)/2</strong>; Giới XY có <strong>r</strong> → Tổng: <strong>r(r + 3) / 2</strong><br>
+            &nbsp;&nbsp;– 2 gene (r<sub>1</sub> và r<sub>2</sub> allele) cùng nằm trên 1 NST thường: Đặt <code>m = r<sub>1</sub> × r<sub>2</sub></code> ⇒ <strong>m(m + 1) / 2</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <div class="topic-header h12"><h2>4. Công thức Di truyền Quần thể &amp; Phả hệ</h2></div>
+        <div class="topic-body">
+          <div class="formula">
+            • <strong>Quần thể cân bằng Hardy–Weinberg</strong> (<code>p² AA + 2pq Aa + q² aa = 1</code>):<br>
+            &nbsp;&nbsp;– Biết tỉ lệ kiểu hình lặn <code>aa = r</code> ⇒ <strong>q = √r</strong> ; <strong>p = 1 − q</strong><br>
+            &nbsp;&nbsp;– <strong>Mẹo tính xác suất trong Phả hệ</strong>: Một người bình thường (<code>A-</code>) trong quần thể cân bằng có xác suất mang kiểu gene dị hợp <code>Aa</code> là:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>P(Aa | A-) = 2pq / (p² + 2pq) = 2q / (1 + q)</strong><br>
+            &nbsp;&nbsp;– Một người bình thường có bố mẹ đều dị hợp (<code>Aa × Aa</code>) → xác suất mang kiểu gene <code>Aa</code> là <strong>2/3</strong> (và <code>AA</code> là <strong>1/3</strong>)!
+          </div>
+          <div class="formula">
+            • <strong>Tự thụ phấn qua n thế hệ</strong> từ <code>x AA + y Aa + z aa = 1</code>:<br>
+            &nbsp;&nbsp;– <strong>Aa<sub>n</sub> = y / 2<sup>n</sup></strong> &nbsp;|&nbsp; <strong>aa<sub>n</sub> = z + y(1 − 1/2<sup>n</sup>)/2</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PANEL 4: MINI QUIZ ==================== -->
+    <section id="panel-quiz" class="view-panel">
+      <div class="callout callout-tip" style="margin-top:0;">
+        <span class="callout-title">⚡ Bộ Mini-Test mô phỏng đúng 3 phần cấu trúc đề thi Hà Tĩnh</span>
+        Làm trực tiếp ngay bên dưới — bấm đáp án để chấm điểm &amp; xem giải thích chi tiết!
+      </div>
+
+      <h3 style="font-size:1.05rem; margin-bottom:10px;">PHẦN I. Trắc nghiệm nhiều lựa chọn (Biết – Hiểu)</h3>
+      <div id="mcqContainer"></div>
+
+      <h3 style="font-size:1.05rem; margin:20px 0 10px;">PHẦN II. Trắc nghiệm Đúng / Sai (Phân tích thí nghiệm &amp; Dữ liệu)</h3>
+      <div id="tfContainer"></div>
+
+      <h3 style="font-size:1.05rem; margin:20px 0 10px;">PHẦN III. Trắc nghiệm Trả lời ngắn (Tính toán vận dụng)</h3>
+      <div id="shortContainer"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // ====== 1. COUNTDOWN TO EXAM ======
+  (function updateCountdown() {
+    const examDate = new Date('2027-01-15T14:00:00+07:00');
+    const now = new Date();
+    const diffMs = examDate - now;
+    const badge = document.getElementById('countdownBadge');
+    if (diffMs > 0) {
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      badge.textContent = `⏳ Còn ${days} ngày tới giờ thi`;
+    } else {
+      badge.textContent = '🚀 Chúc bạn thi thật tốt!';
+    }
+  })();
+
+  // ====== 2. THEME & ACTIVE RECALL ======
+  const themeBtn = document.getElementById('themeBtn');
+  if (localStorage.getItem('bio_theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ Sáng';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('bio_theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙 Tối' : '☀️ Sáng';
+  });
+
+  const recallBtn = document.getElementById('recallBtn');
+  recallBtn.addEventListener('click', () => {
+    document.body.classList.toggle('recall-mode');
+    const active = document.body.classList.contains('recall-mode');
+    recallBtn.classList.toggle('active', active);
+    recallBtn.textContent = active ? '👁️ Đang ẩn từ khóa' : '👁️ Ẩn từ khóa';
+    if (!active) {
+      document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('kw') && document.body.classList.contains('recall-mode')) {
+      e.target.classList.toggle('revealed');
+    }
+  });
+
+  // ====== 3. TABS & GRADE FILTER ======
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Clicking sidebar TOC switches to theory tab if needed
+  document.querySelectorAll('.toc-item').forEach(a => {
+    a.addEventListener('click', () => {
+      const theoryTab = document.querySelector('.tab-btn[data-tab="theory"]');
+      if (!theoryTab.classList.contains('active')) theoryTab.click();
+      const targetId = a.getAttribute('href').slice(1);
+      const card = document.getElementById(targetId);
+      if (card) card.classList.remove('collapsed');
+    });
+  });
+
+  let currentGrade = 'all';
+  document.querySelectorAll('.filter-pill[data-grade]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill[data-grade]').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentGrade = pill.dataset.grade;
+      applyFilters();
+    });
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const theoryTab = document.querySelector('.tab-btn[data-tab="theory"]');
+    if (!theoryTab.classList.contains('active') && searchInput.value.trim()) {
+      theoryTab.click();
+    }
+    applyFilters();
+  });
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    const cards = document.querySelectorAll('#panel-theory .topic-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const matchGrade = currentGrade === 'all' || card.dataset.grade === currentGrade;
+      const matchText = !q || card.textContent.toLowerCase().includes(q);
+      const show = matchGrade && matchText;
+      card.style.display = show ? 'block' : 'none';
+      if (show && q) card.classList.remove('collapsed');
+      if (show) visible++;
+    });
+    document.getElementById('searchEmpty').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function toggleCard(header, e) {
+    if (e.target.closest('.check-label')) return;
+    header.parentElement.classList.toggle('collapsed');
+  }
+  function toggleAllCards(collapse) {
+    document.querySelectorAll('#panel-theory .topic-card').forEach(c => {
+      c.classList.toggle('collapsed', collapse);
+    });
+  }
+
+  // ====== 4. PROGRESS TRACKING (localStorage) ======
+  const STORAGE_KEY = 'bio_ht_progress_v1';
+  let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+  function syncProgressUI() {
+    const boxes = document.querySelectorAll('input[data-topic]');
+    let count = 0;
+    boxes.forEach(cb => {
+      const id = cb.dataset.topic;
+      const isDone = !!doneMap[id];
+      cb.checked = isDone;
+      if (isDone) count++;
+      const toc = document.querySelector(`.toc-item[data-toc="${id}"]`);
+      if (toc) {
+        toc.classList.toggle('done', isDone);
+        toc.querySelector('.toc-dot').textContent = isDone ? '✓' : '';
+      }
+    });
+    const pct = Math.round((count / boxes.length) * 100);
+    document.getElementById('progressText').textContent = `${count} / ${boxes.length} (${pct}%)`;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  document.querySelectorAll('input[data-topic]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      doneMap[cb.dataset.topic] = cb.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+      syncProgressUI();
+    });
+  });
+
+  function resetProgress() {
+    if (!confirm('Xóa toàn bộ đánh dấu "Đã thuộc" để ôn lại từ đầu?')) return;
+    doneMap = {};
+    localStorage.removeItem(STORAGE_KEY);
+    syncProgressUI();
+  }
+  syncProgressUI();
+
+  // ====== 5. INTERACTIVE MINI QUIZ ======
+  const mcqData = [
+    {
+      q: 'Câu 1 (Sinh 10): Trong các bào quan sau đây, bào quan nào có cấu tạo gồm 2 lớp màng bao bọc và có mặt ở mọi tế bào nhân thực?',
+      opts: ['A. Lục lạp', 'B. Ti thể', 'C. Bộ máy Golgi', 'D. Ribosome'],
+      ans: 1,
+      exp: 'Ti thể có 2 lớp màng và có mặt ở mọi tế bào nhân thực (cả thực vật, động vật, nấm). Lục lạp cũng 2 màng nhưng chỉ có ở tế bào quang hợp.'
+    },
+    {
+      q: 'Câu 2 (Sinh 10): Khi nhiệt độ môi trường tăng vượt quá nhiệt độ tối ưu của enzyme, tốc độ phản ứng do enzyme xúc tác giảm mạnh về 0 chủ yếu do nguyên nhân nào?',
+      opts: ['A. Cơ chất bị cạn kiệt hoàn toàn', 'B. Enzyme bị biến tính, thay đổi cấu hình không gian của trung tâm hoạt động', 'C. Năng lượng hoạt hóa của phản ứng giảm về 0', 'D. Xuất hiện chất ức chế cạnh tranh'],
+      ans: 1,
+      exp: 'Enzyme có bản chất protein; nhiệt độ quá cao phá vỡ các liên kết yếu làm biến tính protein → mất cấu hình trung tâm hoạt động.'
+    },
+    {
+      q: 'Câu 3 (Sinh 11): Ở thực vật, khí O₂ giải phóng trong quang hợp có nguồn gốc từ quá trình nào sau đây?',
+      opts: ['A. Khử CO₂ ở chu trình Calvin', 'B. Quang phân li nước ở pha sáng', 'C. Hô hấp sáng ở thực vật C3', 'D. Phân giải glucose ở ti thể'],
+      ans: 1,
+      exp: 'Pha sáng diễn ra tại màng thylakoid thực hiện quang phân li nước (H₂O) giải phóng O₂, H⁺ và electron.'
+    },
+    {
+      q: 'Câu 4 (Sinh 11): Trong hệ mạch của người trưởng thành, vận tốc máu chảy chậm nhất ở loại mạch nào sau đây?',
+      opts: ['A. Động mạch chủ', 'B. Tiểu động mạch', 'C. Mao mạch', 'D. Tĩnh mạch chủ'],
+      ans: 2,
+      exp: 'Vận tốc máu tỉ lệ nghịch với tổng tiết diện mạch. Mao mạch có tổng tiết diện lớn nhất nên máu chảy chậm nhất, đảm bảo đủ thời gian trao đổi chất.'
+    },
+    {
+      q: 'Câu 5 (Sinh 11): Trong miễn dịch đặc hiệu, loại tế bào nào trực tiếp tiết ra kháng thể để trung hòa kháng nguyên?',
+      opts: ['A. Đại thực bào', 'B. Tương bào (biệt hóa từ Lympho B)', 'C. Tế bào Lympho T độc', 'D. Tế bào giết tự nhiên (NK)'],
+      ans: 1,
+      exp: 'Lympho B khi được hoạt hóa sẽ tăng sinh và biệt hóa thành tương bào (tiết kháng thể — miễn dịch thể dịch) và tế bào B nhớ.'
+    },
+    {
+      q: 'Câu 6 (Sinh 12): Trong mô hình Operon lac ở vi khuẩn E. coli, khi môi trường KHÔNG có lactose, protein ức chế sẽ gắn vào vị trí nào để ngăn cản phiên mã?',
+      opts: ['A. Vùng khởi động (P)', 'B. Vùng vận hành (O)', 'C. Gene điều hòa (lacI)', 'D. Gene cấu trúc lacZ'],
+      ans: 1,
+      exp: 'Khi không có lactose, protein ức chế gắn vào vùng vận hành (O) cản trở RNA polymerase trượt qua nhóm gene cấu trúc lacZ, lacY, lacA.'
+    },
+    {
+      q: 'Câu 7 (Sinh 12): Dạng đột biến cấu trúc NST nào sau đây làm tăng số bản sao của gene và có thể làm cho 2 allele của cùng 1 gene nằm trên cùng 1 NST?',
+      opts: ['A. Mất đoạn', 'B. Đảo đoạn', 'C. Lặp đoạn', 'D. Chuyển đoạn trên 1 NST'],
+      ans: 2,
+      exp: 'Lặp đoạn làm tăng số lượng bản sao của một đoạn NST → tăng hàm lượng DNA và có thể đặt 2 allele của cùng 1 gene lên cùng 1 NST.'
+    },
+    {
+      q: 'Câu 8 (Sinh 12): Trong kĩ thuật chuyển gene của người vào vi khuẩn E. coli để sản xuất insulin, vì sao người ta thường tổng hợp DNA bằng phiên mã ngược từ mRNA trưởng thành?',
+      opts: ['A. Vì DNA người có kích thước quá nhỏ', 'B. Vì vi khuẩn không có cơ chế cắt bỏ các đoạn intron trong gene nhân thực', 'C. Vì vi khuẩn không có ribosome để dịch mã', 'D. Vì mRNA không thể gắn vào plasmid'],
+      ans: 1,
+      exp: 'Gene sinh vật nhân thực là gene phân mảnh (gồm exon + intron), trong khi vi khuẩn không có hệ thống cắt intron nên phải dùng cDNA phiên mã ngược từ mRNA trưởng thành.'
+    }
+  ];
+
+  const tfData = [
+    {
+      title: 'Câu 1 (Thực hành Quang hợp — Sinh 11): Một học sinh thực hiện thí nghiệm chứng minh quang hợp thải khí O₂ bằng cách cho 2 cành rong đuôi chó giống nhau vào 2 cốc nước đặt dưới phễu thủy tinh úp ngược. Cốc 1 chiếu đèn trắng cách 20 cm và thêm một ít NaHCO₃; Cốc 2 để trong bóng tối hoàn toàn. Xét các nhận định sau:',
+      items: [
+        { text: 'a) Ở cốc 1 xuất hiện nhiều bọt khí thoát ra từ cành rong và khí này làm bùng cháy que đóm còn tàn đỏ.', ans: true },
+        { text: 'b) Việc thêm NaHCO₃ vào cốc 1 nhằm mục đích tăng nồng độ O₂ hòa tan trong nước để đẩy nhanh quang hợp.', ans: false },
+        { text: 'c) Nếu thay đèn ánh sáng trắng ở cốc 1 bằng đèn ánh sáng xanh lục cùng cường độ, số bọt khí/phút sẽ giảm mạnh.', ans: true },
+        { text: 'd) Nếu di chuyển nguồn sáng lại gần cốc 1 liên tục, số bọt khí tạo ra sẽ tăng mãi không ngừng.', ans: false }
+      ],
+      exp: 'a) ĐÚNG (khí O₂). b) SAI: NaHCO₃ cung cấp nguồn CO₂, không phải O₂. c) ĐÚNG: Diệp lục hấp thụ rất kém ánh sáng xanh lục. d) SAI: Đến điểm bão hòa ánh sáng cường độ QH đạt cực đại rồi dừng tăng hoặc giảm nếu nhiệt độ đèn quá cao.'
+    },
+    {
+      title: 'Câu 2 (Thí nghiệm Tách chiết DNA & Di truyền phân tử — Sinh 12): Trong bài thực hành tách chiết DNA từ tế bào thực vật, học sinh nghiền 50g mẫu, trộn với dung dịch chứa muối ăn (NaCl) và nước rửa bát, lọc lấy dịch rồi rót từ từ ethanol lạnh lên trên. Xét các nhận định sau:',
+      items: [
+        { text: 'a) Nước rửa bát có vai trò hòa tan lớp kép phospholipid, phá vỡ màng tế bào và màng nhân để giải phóng DNA.', ans: true },
+        { text: 'b) Việc rót ethanol lạnh nhằm hòa tan hoàn toàn DNA vào lớp cồn phía trên để dễ quan sát.', ans: false },
+        { text: 'c) Trong tế bào thực vật, DNA tách chiết được chỉ có nguồn gốc duy nhất từ nhân tế bào.', ans: false },
+        { text: 'd) Nếu sử dụng mẫu tế bào động vật (như gan gà tươi), ta vẫn cần nước rửa bát để phá vỡ màng tế bào và màng nhân.', ans: true }
+      ],
+      exp: 'a) ĐÚNG. b) SAI: DNA KHÔNG tan trong ethanol lạnh nên bị kết tủa thành sợi trắng! c) SAI: Thực vật còn có DNA ở ti thể và lục lạp. d) ĐÚNG.'
+    }
+  ];
+
+  const shortData = [
+    {
+      q: 'Câu 1 (Phân bào — Sinh 10): Một loài có bộ NST 2n = 24. Có 3 tế bào sinh dưỡng của loài này tiến hành nguyên phân liên tiếp 4 lần. Tổng số NST đơn mà môi trường nội bào đã cung cấp cho toàn bộ quá trình trên là bao nhiêu?',
+      ans: '1080',
+      exp: 'Công thức: a × 2n × (2^k − 1) = 3 × 24 × (2^4 − 1) = 72 × 15 = 1080 NST đơn.'
+    },
+    {
+      q: 'Câu 2 (Di truyền phân tử — Sinh 12): Một đoạn gene có chiều dài 5100 Å và có tỉ lệ A = 20% tổng số nucleotide. Tổng số liên kết hydrogen của đoạn gene này là bao nhiêu?',
+      ans: '3900',
+      exp: 'N = (2 × 5100) / 3,4 = 3000 nu. %A = 20% ⇒ %G = 30% ⇒ A = 600, G = 900. Số liên kết H = 2A + 3G = 1200 + 2700 = 3900.'
+    },
+    {
+      q: 'Câu 3 (Quy luật di truyền — Sinh 12): Ở một loài thực vật, xét 2 cặp gene (A, a và B, b) nằm trên cùng 1 cặp NST, trội hoàn toàn. Cho cây dị hợp 2 cặp gene tự thụ phấn, thu được F₁ có 9% cây mang kiểu hình đồng hợp lặn về cả 2 tính trạng (aabb). Biết hoán vị gene xảy ra ở cả 2 giới với tần số bằng nhau. Tần số hoán vị gene bằng bao nhiêu phần trăm (%)? (Chỉ điền số, VD: 20)',
+      ans: '40',
+      exp: 'aabb = 0,09 ⇒ giao tử ab = √0,09 = 0,3 > 0,25 ⇒ ab là giao tử liên kết. Suy ra f = 1 − 2 × 0,3 = 0,4 = 40%.'
+    },
+    {
+      q: 'Câu 4 (Di truyền quần thể — Sinh 12): Một quần thể người đang ở trạng thái cân bằng di truyền về bệnh bạch tạng (do allele lặn a trên NST thường quy định). Tỉ lệ người bị bạch tạng trong quần thể là 1/10000 (tức 0,0001). Tính tần số allele trội A trong quần thể (viết dưới dạng số thập phân, VD: 0.95).',
+      ans: '0.99',
+      alt: ['0,99'],
+      exp: 'q²(aa) = 0,0001 ⇒ q(a) = √0,0001 = 0,01 ⇒ p(A) = 1 − 0,01 = 0,99.'
+    }
+  ];
+
+  // Render MCQ
+  const mcqBox = document.getElementById('mcqContainer');
+  mcqData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((o, i) => `<button class="quiz-opt" data-idx="${i}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-exp"><strong>Giải thích:</strong> ${item.exp}</div>
+    `;
+    div.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = Number(btn.dataset.idx);
+        div.querySelectorAll('.quiz-opt').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === item.ans) b.classList.add('correct');
+          else if (bi === chosen) b.classList.add('wrong');
+        });
+        div.querySelector('.quiz-exp').classList.add('show');
+      });
+    });
+    mcqBox.appendChild(div);
+  });
+
+  // Render True/False
+  const tfBox = document.getElementById('tfContainer');
+  tfData.forEach((q) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-q">${q.title}</div>
+      <div>
+        ${q.items.map((it, i) => `
+          <div class="tf-row" data-row="${i}">
+            <span>${it.text}</span>
+            <div class="tf-btns">
+              <button class="tf-btn" data-val="true">Đúng</button>
+              <button class="tf-btn" data-val="false">Sai</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="check-btn" style="margin-top:8px;">Kiểm tra câu này</button>
+      <div class="quiz-exp"><strong>Giải thích:</strong> ${q.exp}</div>
+    `;
+    div.querySelectorAll('.tf-row').forEach(row => {
+      row.querySelectorAll('.tf-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          row.querySelectorAll('.tf-btn').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+      });
+    });
+    div.querySelector('.check-btn').addEventListener('click', () => {
+      div.querySelectorAll('.tf-row').forEach((row, i) => {
+        const right = String(q.items[i].ans);
+        row.querySelectorAll('.tf-btn').forEach(b => {
+          b.classList.remove('correct', 'wrong');
+          if (b.dataset.val === right) b.classList.add('correct');
+          else if (b.classList.contains('selected')) b.classList.add('wrong');
+        });
+      });
+      div.querySelector('.quiz-exp').classList.add('show');
+    });
+    tfBox.appendChild(div);
+  });
+
+  // Render Short Answer
+  const shortBox = document.getElementById('shortContainer');
+  shortData.forEach((q) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-q">${q.q}</div>
+      <div class="short-row">
+        <input class="short-input" type="text" placeholder="Nhập đáp số...">
+        <button class="check-btn">Kiểm tra</button>
+        <span class="short-res" style="font-weight:700;"></span>
+      </div>
+      <div class="quiz-exp"><strong>Đáp án đúng: ${q.ans}</strong> — ${q.exp}</div>
+    `;
+    const input = div.querySelector('.short-input');
+    const res = div.querySelector('.short-res');
+    div.querySelector('.check-btn').addEventListener('click', () => {
+      const val = input.value.trim().replace(',', '.');
+      const ok = val === q.ans || (q.alt && q.alt.includes(input.value.trim()));
+      res.textContent = ok ? '✅ Chính xác!' : `❌ Chưa đúng (Đáp án: ${q.ans})`;
+      res.style.color = ok ? '#16a34a' : '#dc2626';
+      div.querySelector('.quiz-exp').classList.add('show');
+    });
+    shortBox.appendChild(div);
+  });
+</script>
+</body>
+</html>
